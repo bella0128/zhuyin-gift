@@ -215,6 +215,25 @@ async function listActivities(){
             </p>
 
             ${a.is_test ? '<span style="color:#a33;">測試活動</span>' : ''}
+
+            ${a.is_test && a.status === "collecting" && Number(a.participant_count) >= 2 ? `
+              <button
+                onclick="drawActivity('${escapeHTML(a.id)}','${escapeHTML(a.name)}','${escapeHTML(a.slug)}')"
+                style="
+                  display:block;
+                  width:100%;
+                  margin-top:14px;
+                  padding:12px;
+                  border:0;
+                  border-radius:10px;
+                  background:#294638;
+                  color:white;
+                  font-size:16px;
+                "
+              >
+                🎲 開始抽籤
+              </button>
+            ` : ''}
           </div>
         `).join("")}
       </div>
@@ -223,6 +242,29 @@ async function listActivities(){
     box.textContent = e.message;
   }
 }
+  async function drawActivity(activityId, activityName, activitySlug){
+  const confirmed = confirm(
+    `確定要替「${activityName}」開始抽籤嗎？\n\n活動代碼：${activitySlug}\n\n抽籤完成後，結果將會鎖定，無法重新抽籤。`
+  );
+
+  if(!confirmed) return;
+
+  try{
+    const result = await adminCall("draw", {
+      activity_id: activityId
+    });
+
+    if(result.error){
+      throw new Error(result.error);
+    }
+
+    alert("🎉 抽籤成功！");
+    await listActivities();
+
+  }catch(e){
+    alert("抽籤失敗：" + e.message);
+  }
+  }
 </script>
 </body>
 </html>
