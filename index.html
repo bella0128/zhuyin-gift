@@ -164,11 +164,64 @@ async function createActivity(){
 }
 
 async function listActivities(){
+  const box = document.getElementById("activities");
+
   try{
-    const data=await adminCall("list");
-    document.getElementById("activities").textContent=
-      JSON.stringify(data.activities,null,2);
-  }catch(e){alert(e.message)}
+    const data = await adminCall("list");
+    const activities = data.activities || [];
+
+    if(activities.length === 0){
+      box.textContent = "目前沒有活動";
+      return;
+    }
+
+    const escapeHTML = value =>
+      String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+      })[c]);
+
+    box.innerHTML = `
+      <div style="display:grid;gap:14px;">
+        ${activities.map(a => `
+          <div style="
+            background:#fffaf0;
+            border:1px solid #e5d8c5;
+            border-radius:14px;
+            padding:18px;
+            color:#294638;
+          ">
+            <h3 style="margin:0 0 12px;">
+              🎄 ${escapeHTML(a.name)}
+            </h3>
+
+            <p>💰 預算：$${escapeHTML(a.budget)}</p>
+            <p>👥 參加人數：${escapeHTML(a.participant_count)}</p>
+            <p>🎁 已完成：${escapeHTML(a.completed_count)}</p>
+
+            <p>
+              狀態：
+              ${a.status === "collecting" ? "🟢 收集中" :
+                a.status === "drawn" ? "🎉 已抽籤" :
+                a.status === "closed" ? "🔒 已結束" :
+                escapeHTML(a.status)}
+            </p>
+
+            <p style="font-size:12px;word-break:break-all;">
+              活動代碼：${escapeHTML(a.slug)}
+            </p>
+
+            ${a.is_test ? '<span style="color:#a33;">測試活動</span>' : ''}
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }catch(e){
+    box.textContent = e.message;
+  }
 }
 </script>
 </body>
