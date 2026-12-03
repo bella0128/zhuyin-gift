@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注音交換禮物 🎄</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5ed;color:#304b3c;font-family:Arial,sans-serif}
+header{text-align:center;padding:45px 15px;background:#304b3c;color:#fff}
+header h1{font-size:30px;margin:0 0 12px}
+header p{margin:0;color:#e8ddc7}
+main{max-width:600px;margin:25px auto;padding:0 16px}
+.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
+h2{font-size:19px;margin-top:0;color:#8c4141}
+input,textarea,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
+textarea{min-height:80px}
+button{background:#304b3c;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.note{font-size:13px;color:#777;line-height:1.6}
+.result{white-space:pre-wrap;line-height:1.8;margin-top:12px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎄 注音交換禮物</h1>
+<p>讓每一份心意，都找到它的主人。</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>🎁 參加交換禮物</h2>
+<input id="slug" placeholder="活動代碼">
+<input id="legal" placeholder="真實姓名">
+<input id="alias" placeholder="匿名名稱">
+<textarea id="wish" placeholder="你的注音願望"></textarea>
+<input id="hint" placeholder="給送禮者的小提示">
+<select id="delivery">
+<option value="郵寄">郵寄</option>
+<option value="親手">親手交付</option>
+<option value="都可">都可以</option>
+<option value="其他">其他方式</option>
+</select>
+<input id="pickup" placeholder="郵寄取貨點（選填）">
+<input id="other" placeholder="其他交付方式（選填）">
+<button onclick="register()">送出報名</button>
+<div id="registerResult" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🎅 查詢抽籤結果</h2>
+<input id="token" placeholder="輸入報名後取得的查詢憑證">
+<button onclick="getResult()">查詢我的禮物對象</button>
+<div id="result" class="result"></div>
+</section>
+
+<section class="card">
+<h2>🔐 主辦方管理</h2>
+<input id="email" type="email" placeholder="主辦方 Email">
+<input id="password" type="password" placeholder="密碼">
+<button onclick="login()">主辦方登入</button>
+<div id="adminPanel" class="hidden">
+<hr>
+<h3>建立新活動</h3>
+<input id="activityName" placeholder="活動名稱">
+<input id="budget" type="number" placeholder="交換禮物預算">
+<button onclick="createActivity()">建立活動</button>
+<h3>活動清單</h3>
+<button onclick="listActivities()">重新整理活動</button>
+<div id="activities" class="result"></div>
+</div>
+<div id="adminMessage" class="result"></div>
+</section>
+
+<p class="note">本網站目前為測試版本，請勿輸入真實個人資料。</p>
+
+</main>
+
+<script>
+const SUPABASE_URL = "https://klrpdefmlhfsodkrxkac.supabase.co";
+const SUPABASE_KEY = "請在這裡填入你的公開Publishable Key";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const FUNCTION_URL = SUPABASE_URL + "/functions/v1/";
+
+async function callFunction(name, data, token=""){
+  const response = await fetch(FUNCTION_URL + name,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_KEY,
+      ...(token ? {"Authorization":"Bearer "+token} : {})
+    },
+    body:JSON.stringify(data)
+  });
+  const result = await response.json();
+  if(!response.ok) throw new Error(result.error || "操作失敗");
+  return result;
+}
+
+async function register(){
+  const box=document.getElementById("registerResult");
+  box.textContent="正在送出...";
+  try{
+    const data=await callFunction("save-entry",{
+      activity_slug:document.getElementById("slug").value.trim(),
+      legal_name:document.getElementById("legal").value.trim(),
+      alias:document.getElementById("alias").value.trim(),
+      wish:document.getElementById("wish").value.trim(),
+      hint:document.getElementById("hint").value.trim(),
+      delivery:document.getElementById("delivery").value,
+      pickup:document.getElementById("pickup").value.trim(),
+      other_delivery:document.getElementById("other").value.trim()
+    });
+    box.textContent="報名成功！請妥善保存你的查詢憑證：\n"+data.access_token;
+  }catch(e){box.textContent="報名失敗："+e.message}
+}
+
+async function getResult(){
+  const box=document.getElementById("result");
+  box.textContent="查詢中...";
+  try{
+    const data=await callFunction("my-result",{
+      access_token:document.getElementById("token").value.trim()
+    });
+    box.textContent="你的交換對象：\n"+JSON.stringify(data.result,null,2);
+  }catch(e){box.textContent=e.message}
+}
+
+async function login(){
+  const box=document.getElementById("adminMessage");
+  try{
+    const {data,error}=await db.auth.signInWithPassword({
+      email:document.getElementById("email").value,
+      password:document.getElementById("password").value
+    });
+    if(error)throw error;
+    document.getElementById("adminPanel").classList.remove("hidden");
+    box.textContent="登入成功！";
+  }catch(e){box.textContent="登入失敗："+e.message}
+}
+
+async function adminCall(action,extra={}){
+  const {data}=await db.auth.getSession();
+  const token=data.session?.access_token;
+  if(!token)throw new Error("請先登入");
+  return await callFunction("admin-api",{action,...extra},token);
+}
+
+async function createActivity(){
+  try{
+    const data=await adminCall("create",{
+      name:document.getElementById("activityName").value.trim(),
+      budget:Number(document.getElementById("budget").value),
+      is_test:true
+    });
+    alert("建立成功！活動代碼："+data.activity.slug);
+    listActivities();
+  }catch(e){alert(e.message)}
+}
+
+async function listActivities(){
+  try{
+    const data=await adminCall("list");
+    document.getElementById("activities").textContent=
+      JSON.stringify(data.activities,null,2);
+  }catch(e){alert(e.message)}
+}
+</script>
+</body>
+</html>
