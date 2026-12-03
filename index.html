@@ -199,7 +199,13 @@ async function getResult(){
         </div>
 
         <p>💌 <b>注音願望：</b>${escapeHTML(r.wish)}</p>
-        <p>🔍 <b>願望提示：</b>${escapeHTML(r.hint)}</p>
+<p>🔍 <b>願望提示：</b>${escapeHTML(r.hint)}</p>
+<p>📦 <b>交付方式：</b>${escapeHTML(r.delivery)}</p>
+<p>📍 <b>收件地點：</b>${escapeHTML(r.pickup)}</p>
+
+${r.other_delivery ? `
+  <p>📝 <b>其他交付說明：</b>${escapeHTML(r.other_delivery)}</p>
+` : ''}
 
         <p style="text-align:center;color:#8b3545;">
           ✨ 好好準備你的交換禮物吧！
