@@ -143,7 +143,7 @@ async function register(){
       pickup:document.getElementById("pickup").value.trim(),
       other_delivery:document.getElementById("other").value.trim()
     });
-    box.textContent="報名成功！請妥善保存你的查詢憑證：\n"+data.access_token;
+    box.textContent="🎉報名成功！";
   }catch(e){box.textContent="報名失敗："+e.message}
 }
 
