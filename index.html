@@ -110,8 +110,22 @@ async function callFunction(name, data, token=""){
     },
     body:JSON.stringify(data)
   });
-  const result = await response.json();
-  if(!response.ok) throw new Error(result.error || "操作失敗");
+
+  const raw = await response.text();
+
+  let result;
+  try{
+    result = JSON.parse(raw);
+  }catch(e){
+    result = {};
+  }
+
+  if(!response.ok){
+    throw new Error(
+      `HTTP ${response.status}：${result.error || result.message || raw || "未知錯誤"}`
+    );
+  }
+
   return result;
 }
 
