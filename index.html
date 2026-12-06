@@ -813,7 +813,18 @@ hr {
   margin-top: 20px;
   margin-bottom: 20px;
 }
+.activity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 8px 0;
+}
 
+.activity-info p {
+  margin: 0 !important;
+  padding: 2px 0;
+  line-height: 1.4 !important;
+}
 </style>
 </head>
 
@@ -1102,22 +1113,23 @@ async function listActivities() {
               🎄 ${escapeHTML(a.name)}
             </h3>
 
-            <p>💰 預算：$${escapeHTML(a.budget)}</p>
-            <p>👥 參加人數：${escapeHTML(a.participant_count)}</p>
-            <p>🎁 已完成：${escapeHTML(a.completed_count)}</p>
-
-            <p>
-              狀態：
-              ${
-                a.status === "collecting"
-                  ? "🟢 收集中"
-                  : a.status === "drawn"
-                    ? "🎉 已抽籤"
-                    : a.status === "closed"
-                      ? "🔒 已結束"
-                      : escapeHTML(a.status)
-              }
-            </p>
+           <div class="activity-info">
+  <p>💰 預算：$${escapeHTML(a.budget)}</p>
+  <p>👥 參加人數：${escapeHTML(a.participant_count)}</p>
+  <p>🎁 已完成：${escapeHTML(a.completed_count)}</p>
+  <p>
+    狀態：
+    ${
+      a.status === "collecting"
+        ? "🟢 收集中"
+        : a.status === "drawn"
+          ? "🎉 已抽籤"
+          : a.status === "closed"
+            ? "🔒 已結束"
+            : escapeHTML(a.status)
+    }
+  </p>
+</div>
 
             <p style="font-size:12px;word-break:break-all;">
               活動代碼：${escapeHTML(a.slug)}
