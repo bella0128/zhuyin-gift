@@ -7,287 +7,81 @@
 <title>注音交換禮物 🎄</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
-  --cream:#fbf3e3;
-  --paper:#fffaf0;
-  --green:#315640;
-  --green2:#496d52;
-  --red:#ad5548;
-  --gold:#d7ad67;
-  --ink:#405044;
-  --muted:#8b806c;
-  --line:#ead9bd;
-  --shadow:0 12px 30px #5d482018;
-}
+:root{--cream:#fbf3e3;--paper:#fffaf0;--green:#315640;--green2:#496d52;--red:#ad5548;--gold:#d7ad67;--ink:#405044;--muted:#8b806c;--line:#ead9bd;--shadow:0 12px 30px #5d482018}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  color:var(--ink);
-  font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;
-  background-color:var(--cream);
-  background-image:
-    radial-gradient(#d8bd8a55 1px,transparent 1px),
-    radial-gradient(#fff 1px,transparent 1px);
-  background-position:0 0,12px 12px;
-  background-size:24px 24px;
-}
-header{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  text-align:center;
-  padding:56px 20px 48px;
-  color:#fff9e9;
-  background:linear-gradient(145deg,#294a38,#3d6449 65%,#294a38);
-  border-bottom:7px solid #d9b779;
-  box-shadow:0 5px 18px #3d4b3420;
-}
-header:before{
-  content:"🎅  🎄  ✨";
-  position:absolute;
-  left:clamp(8px,7vw,100px);
-  top:22px;
-  font-size:clamp(25px,4vw,48px);
-  transform:rotate(-5deg);
-  opacity:.95;
-  pointer-events:none;
-}
-header:after{
-  content:"🦌  ⛄  🎁";
-  position:absolute;
-  right:clamp(8px,7vw,100px);
-  bottom:18px;
-  font-size:clamp(25px,4vw,46px);
-  transform:rotate(4deg);
-  opacity:.95;
-  pointer-events:none;
-}
-header h1{
-  position:relative;
-  z-index:1;
-  display:inline-block;
-  margin:0;
-  padding:9px 28px 12px;
-  border:2px dashed #f4e6c6;
-  border-radius:24px 18px 26px 17px;
-  font-family:Georgia,"Noto Sans TC",serif;
-  font-size:clamp(27px,4.5vw,43px);
-  letter-spacing:3px;
-  text-shadow:0 2px 0 #203c2b;
-}
-header p{
-  position:relative;
-  z-index:1;
-  margin:14px 0 0;
-  color:#f6e8c9;
-  font-size:15px;
-  letter-spacing:2px;
-}
-main{
-  width:min(1120px,calc(100% - 36px));
-  margin:30px auto 48px;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
-  align-items:start;
-}
-.card{
-  position:relative;
-  min-width:0;
-  margin:0;
-  padding:25px;
-  background:linear-gradient(145deg,#fffdf7,#fff8e9);
-  border:2px solid #ead8b9;
-  border-radius:25px 20px 26px 19px;
-  box-shadow:var(--shadow);
-}
-.card:before{
-  content:"";
-  position:absolute;
-  inset:7px;
-  border:1px dashed #e8c991;
-  border-radius:18px 14px 19px 13px;
-  pointer-events:none;
-}
+body{margin:0;color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;background-color:var(--cream);background-image:radial-gradient(#d8bd8a55 1px,transparent 1px),radial-gradient(#fff 1px,transparent 1px);background-position:0 0,12px 12px;background-size:24px 24px}
+header{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:54px 20px 49px;color:#fff9e9;background:radial-gradient(ellipse at 50% 0%,#52785a 0%,transparent 58%),radial-gradient(circle at 12% 28%,#ffffff20 0 1px,transparent 2px),radial-gradient(circle at 84% 64%,#ffffff20 0 1px,transparent 2px),linear-gradient(145deg,#203f30,#365b42 58%,#203f30);background-size:auto,31px 31px,37px 37px,auto;border-bottom:8px solid #d9b779;box-shadow:0 5px 18px #3d4b3420}
+header:before{content:"🎅  🎄  ✨";position:absolute;left:clamp(8px,7vw,100px);top:22px;font-size:clamp(25px,4vw,48px);transform:rotate(-5deg);opacity:.95;pointer-events:none}
+header:after{content:"🦌  ⛄  🎁";position:absolute;right:clamp(8px,7vw,100px);bottom:18px;font-size:clamp(25px,4vw,46px);transform:rotate(4deg);opacity:.95;pointer-events:none}
+header .hero-kicker{position:relative;z-index:1;margin:0 0 12px;color:#e8d6ae;font-family:Georgia,serif;font-size:12px;letter-spacing:5px;text-transform:uppercase}
+header h1{position:relative;z-index:1;display:inline-block;margin:0;padding:10px 30px 13px;border:2px dashed #f4e6c6;border-radius:24px 18px 26px 17px;font-family:Georgia,"Noto Sans TC",serif;font-size:clamp(27px,4.5vw,43px);letter-spacing:3px;text-shadow:0 2px 0 #203c2b;box-shadow:0 7px 0 #1c392b55,0 0 0 6px #ffffff0b}
+header p{position:relative;z-index:1;margin:15px 0 0;color:#f6e8c9;font-size:15px;letter-spacing:2px}
+header p:after{content:"✦  ✧  ✦";display:block;margin-top:15px;color:#dfbd7d;font-size:13px;letter-spacing:8px}
+main{width:min(1120px,calc(100% - 36px));margin:30px auto 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.card{position:relative;min-width:0;margin:0;padding:25px;background:linear-gradient(145deg,#fffefa,#fff8e9);border:2px solid #ead8b9;border-radius:25px 20px 26px 19px;box-shadow:var(--shadow)}
+.card:after{content:"✦";position:absolute;top:15px;right:19px;color:#d8b779;font-size:15px;pointer-events:none}
+.card:before{content:"";position:absolute;inset:7px;border:1px dashed #e8c991;border-radius:18px 14px 19px 13px;pointer-events:none}
 .card>*{position:relative}
-.card h2{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  margin:0 0 18px;
-  padding:0 0 13px;
-  border-bottom:1px dashed #dfc99f;
-  color:var(--green);
-  font-size:21px;
-  letter-spacing:1px;
-}
+.card h2{display:flex;align-items:center;gap:9px;margin:0 0 18px;padding:0 0 13px;border-bottom:1px dashed #dfc99f;color:var(--green);font-size:21px;letter-spacing:1px}
 .card h3{color:var(--green);margin:18px 0 10px}
 .card:nth-child(3){grid-column:1/-1}
-input,textarea,select,button{
-  display:block;
-  width:100%;
-  max-width:100%;
-  margin:7px 0;
-  padding:12px 14px;
-  border:1.5px solid #e5d5b8;
-  border-radius:13px;
-  font:inherit;
-  font-size:15px;
-}
-input,textarea,select{
-  background:#fffdf7;
-  color:var(--ink);
-  box-shadow:inset 0 1px 3px #6d58300b;
-}
+input,textarea,select,button{display:block;width:100%;max-width:100%;margin:7px 0;padding:12px 14px;border:1.5px solid #e5d5b8;border-radius:13px;font:inherit;font-size:15px}
+input,textarea,select{background:#fffdf7;color:var(--ink);box-shadow:inset 0 1px 3px #6d58300b}
 input::placeholder,textarea::placeholder{color:#a09580}
-input:focus,textarea:focus,select:focus{
-  outline:3px solid #d9bd8255;
-  border-color:var(--gold);
-}
+input:focus,textarea:focus,select:focus{outline:3px solid #d9bd8255;border-color:var(--gold)}
 textarea{min-height:88px;resize:vertical}
-button{
-  border:2px solid #e9d5aa;
-  background:var(--green);
-  color:#fff9e9;
-  font-weight:700;
-  letter-spacing:.5px;
-  cursor:pointer;
-  box-shadow:0 3px 0 #24412f;
-  transition:transform .15s,filter .15s,box-shadow .15s;
-}
-button:hover{
-  filter:brightness(1.08);
-  transform:translateY(-2px);
-  box-shadow:0 5px 0 #24412f;
-}
-button:active{
-  transform:translateY(1px);
-  box-shadow:0 1px 0 #24412f;
-}
+button{border:2px solid #e9d5aa;background:var(--green);color:#fff9e9;font-weight:700;letter-spacing:.5px;cursor:pointer;box-shadow:0 3px 0 #24412f;transition:transform .15s,filter .15s,box-shadow .15s}
+button:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 5px 0 #24412f}
+button:active{transform:translateY(1px);box-shadow:0 1px 0 #24412f}
 button:disabled{opacity:.5;cursor:not-allowed}
-#result{
-  background:#fff4dc;
-  border:1px dashed #dfbd7d;
-  border-radius:16px;
-  padding:13px 16px;
-  margin-top:13px;
-}
-.result{
-  white-space:pre-wrap;
-  line-height:1.55;
-  overflow-wrap:anywhere;
-  margin-top:10px;
-}
+#result{background:#fff4dc;border:1px dashed #dfbd7d;border-radius:16px;padding:13px 16px;margin-top:13px}
+.result{white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere;margin-top:10px}
 #result h3{font-size:17px;margin:0 0 8px;color:var(--green)}
 #result p{margin:5px 0;line-height:1.55;font-size:14px}
-.note,.section-note{
-  font-size:13px;
-  color:var(--muted);
-  line-height:1.7;
-}
-main>.note{
-  grid-column:1/-1;
-  text-align:center;
-  margin:0;
-  padding:12px 16px;
-  background:#f5e7ca;
-  border:1px dashed #d8bd8a;
-  border-radius:30px;
-}
+.note,.section-note{font-size:13px;color:var(--muted);line-height:1.7}
+main>.note{grid-column:1/-1;text-align:center;margin:0;padding:12px 16px;background:#f5e7ca;border:1px dashed #d8bd8a;border-radius:30px}
 .hidden{display:none!important}
 .admin-action{background:#617b68}
-.danger-action{
-  background:var(--red);
-  box-shadow:0 3px 0 #783b35;
-}
-.secondary-action{
-  background:#918366;
-  box-shadow:0 3px 0 #695d46;
-}
-.participant-card{
-  background:#fffdf7;
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:14px;
-  margin:10px 0;
-  box-shadow:0 3px 10px #5d48200a;
-}
-.participant-card p{
-  margin:4px 0;
-  line-height:1.55;
-  overflow-wrap:anywhere;
-}
-.edit-panel{
-  background:#f8f0df;
-  border:1px dashed #dfc99f;
-  border-radius:13px;
-  padding:13px;
-  margin-top:10px;
-}
-.edit-panel label{
-  display:block;
-  font-size:13px;
-  margin-top:7px;
-  color:var(--green);
-  font-weight:700;
-}
-.edit-panel input,.edit-panel textarea,.edit-panel select{
-  margin:4px 0 8px;
-}
+.danger-action{background:var(--red);box-shadow:0 3px 0 #783b35}
+.secondary-action{background:#918366;box-shadow:0 3px 0 #695d46}
+.participant-card{background:#fffdf7;border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0;box-shadow:0 3px 10px #5d48200a}
+.participant-card p{margin:4px 0;line-height:1.55;overflow-wrap:anywhere}
+.edit-panel{background:#f8f0df;border:1px dashed #dfc99f;border-radius:13px;padding:13px;margin-top:10px}
+.edit-panel label{display:block;font-size:13px;margin-top:7px;color:var(--green);font-weight:700}
+.edit-panel input,.edit-panel textarea,.edit-panel select{margin:4px 0 8px}
 #activities>div{gap:12px!important}
-#activities>div>div{
-  border-radius:16px!important;
-  padding:16px!important;
-  border:1px solid var(--line)!important;
-  background:#fffaf0!important;
-  box-shadow:0 4px 12px #5d48200a!important;
-}
+#activities>div>div{border-radius:16px!important;padding:16px!important;border:1px solid var(--line)!important;background:#fffaf0!important;box-shadow:0 4px 12px #5d48200a}
 #activities p{margin:5px 0;line-height:1.55}
 hr{border:0;border-top:1px dashed #dfc99f;margin:20px 0}
 #adminPanel{padding-top:2px}
 #adminPanel h3{padding-left:2px}
-@media(min-width:900px){
-  main{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .card:nth-child(3){grid-column:1/-1}
-  #adminPanel{display:block}
-}
+@media(min-width:900px){main{grid-template-columns:repeat(2,minmax(0,1fr))}.card:nth-child(3){grid-column:1/-1}#adminPanel{display:block}}
 @media(max-width:700px){
-  header{padding:42px 15px 38px}
-  header:before{left:8px;top:10px}
-  header:after{right:8px;bottom:8px}
-  header h1{padding:8px 14px;font-size:27px;letter-spacing:1px}
-  header p{font-size:13px;letter-spacing:1px}
-  main{
-    width:calc(100% - 22px);
-    margin:17px auto 30px;
-    grid-template-columns:1fr;
-    gap:14px;
-  }
-  .card,.card:nth-child(3){
-    grid-column:auto;
-    padding:19px 17px;
-    border-radius:19px;
-  }
-  .card h2{font-size:19px;margin-bottom:13px}
-  input,textarea,select,button{font-size:15px;padding:11px 12px}
-  main>.note{grid-column:auto;padding:10px 12px}
-  #result{padding:11px 12px}
+header{padding:42px 15px 38px}
+header:before{left:8px;top:10px}
+header:after{right:8px;bottom:8px}
+header h1{padding:8px 14px;font-size:27px;letter-spacing:1px}
+header .hero-kicker{font-size:10px;letter-spacing:3px}
+header p{font-size:13px;letter-spacing:1px}
+main{width:calc(100% - 22px);margin:17px auto 30px;grid-template-columns:1fr;gap:14px}
+.card,.card:nth-child(3){grid-column:auto;padding:19px 17px;border-radius:19px}
+.card h2{font-size:19px;margin-bottom:13px}
+input,textarea,select,button{font-size:15px;padding:11px 12px}
+main>.note{grid-column:auto;padding:10px 12px}
+#result{padding:11px 12px}
 }
-@media(prefers-reduced-motion:reduce){
-  *{scroll-behavior:auto!important;transition:none!important}
-}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
-
 <header>
+  <div class="hero-kicker">A LITTLE CHRISTMAS WISH</div>
   <h1>🎄 注音交換禮物 🎁</h1>
   <p>讓每一份心意，都找到它的主人。</p>
 </header>
 
 <main>
-
 <section class="card">
 <h2>🎁 參加交換禮物</h2>
 <input id="slug" placeholder="活動代碼">
@@ -296,10 +90,10 @@ hr{border:0;border-top:1px dashed #dfc99f;margin:20px 0}
 <textarea id="wish" placeholder="你的注音願望"></textarea>
 <input id="hint" placeholder="給送禮者的小提示">
 <select id="delivery">
-  <option value="郵寄">郵寄</option>
-  <option value="親手">親手交付</option>
-  <option value="都可">都可以</option>
-  <option value="其他">其他方式</option>
+<option value="郵寄">郵寄</option>
+<option value="親手">親手交付</option>
+<option value="都可">都可以</option>
+<option value="其他">其他方式</option>
 </select>
 <input id="pickup" placeholder="郵寄取貨點（選填）">
 <input id="other" placeholder="其他交付方式（選填）">
@@ -320,7 +114,6 @@ hr{border:0;border-top:1px dashed #dfc99f;margin:20px 0}
 <input id="email" type="email" placeholder="主辦方 Email">
 <input id="password" type="password" placeholder="密碼">
 <button onclick="login()">🗝️ 主辦方登入</button>
-
 <div id="adminPanel" class="hidden">
 <hr>
 <h3>🎄 建立新活動</h3>
@@ -339,7 +132,12 @@ hr{border:0;border-top:1px dashed #dfc99f;margin:20px 0}
 
 <script>
 const SUPABASE_URL = "https://klrpdefmlhfsodkrxkac.supabase.co";
+
+// 這裡先使用之前提供的 Publishable Key。
+// 如果登入仍顯示 Invalid API key，請到 Supabase → Project Settings → API Keys
+// 複製目前最新的 Publishable key，替換下一行引號內的內容。
 const SUPABASE_KEY = "sb_publishable_zpqusGY6GHaeyeFiK0wIPQ_HiP9O5Y";
+
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const FUNCTION_URL = SUPABASE_URL + "/functions/v1/";
 
@@ -353,11 +151,14 @@ async function callFunction(name, data, token=""){
     },
     body:JSON.stringify(data)
   });
+
   const raw = await response.text();
   let result;
-  try{result = JSON.parse(raw);}catch(e){result = {};}
-  if(!response.ok)
+  try{result=JSON.parse(raw);}catch(e){result={};}
+
+  if(!response.ok){
     throw new Error(`HTTP ${response.status}：${result.error || result.message || raw || "未知錯誤"}`);
+  }
   return result;
 }
 
@@ -393,6 +194,7 @@ async function getResult(){
     const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
       "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
     })[c]);
+
     box.innerHTML=`
       <h3>🎉 查詢成功！</h3>
       <p><strong>你的交換對象：</strong>${escapeHTML(r.alias)}</p>
@@ -409,21 +211,24 @@ async function getResult(){
 
 async function login(){
   const box=document.getElementById("adminMessage");
+  box.textContent="正在登入...";
   try{
     const {data,error}=await db.auth.signInWithPassword({
-      email:document.getElementById("email").value,
+      email:document.getElementById("email").value.trim(),
       password:document.getElementById("password").value
     });
     if(error)throw error;
     document.getElementById("adminPanel").classList.remove("hidden");
     box.textContent="登入成功！";
+    await listActivities();
   }catch(e){
     box.textContent="登入失敗："+e.message;
   }
 }
 
 async function adminCall(action,extra={}){
-  const {data}=await db.auth.getSession();
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
   const token=data.session?.access_token;
   if(!token)throw new Error("請先登入");
   return await callFunction("admin-api",{action,...extra},token);
@@ -437,7 +242,7 @@ async function createActivity(){
       is_test:true
     });
     alert("建立成功！活動代碼："+data.activity.slug);
-    listActivities();
+    await listActivities();
   }catch(e){
     alert(e.message);
   }
@@ -462,32 +267,36 @@ async function listActivities(){
       box.textContent="目前沒有活動";
       return;
     }
+
     Object.keys(activityStatusMap).forEach(key=>delete activityStatusMap[key]);
     Object.keys(activityDataMap).forEach(key=>delete activityDataMap[key]);
+
     activities.forEach(a=>{
       activityStatusMap[a.id]=a.status;
       activityDataMap[a.id]=a;
     });
 
-    box.innerHTML=`<div style="display:grid;gap:14px;">${activities.map(a=>`
-      <div style="background:#fffaf0;border:1px solid #e5d8c5;border-radius:14px;padding:18px;color:#294638;">
-        <h3 style="margin:0 0 12px;">🎄 ${escapeHTML(a.name)}</h3>
-        <p>💰 預算：$${escapeHTML(a.budget)}</p>
-        <p>👥 參加人數：${escapeHTML(a.participant_count)}</p>
-        <p>🎁 已完成：${escapeHTML(a.completed_count)}</p>
-        <p>狀態：${a.status==="collecting"?"🟢 收集中":a.status==="drawn"?"🎉 已抽籤":a.status==="closed"?"🔒 已結束":escapeHTML(a.status)}</p>
-        <p style="font-size:12px;word-break:break-all;">活動代碼：${escapeHTML(a.slug)}</p>
-        ${a.is_test?'<span style="color:#a33;">測試活動</span>':''}
-        <button class="admin-action" onclick="viewParticipants('${escapeHTML(a.id)}')">👥 查看／管理參加者</button>
-        ${a.is_test&&a.status==="collecting"&&Number(a.participant_count)>=2?`
-          <button onclick="drawActivity('${escapeHTML(a.id)}')" style="display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:#294638;color:white;font-size:16px;">🎲 開始抽籤</button>
-        `:''}
-        ${a.status!=="collecting"?`
-          <button class="danger-action" onclick="deleteActivity('${escapeHTML(a.id)}')">🗑️ 刪除此活動</button>
-        `:'<p class="section-note">活動仍在收集中，暫時不能刪除。</p>'}
-        <div id="participants-${escapeHTML(a.id)}" class="hidden" style="margin-top:14px;border-top:1px solid #e5d8c5;padding-top:12px;"></div>
-      </div>
-    `).join("")}</div>`;
+    box.innerHTML=`<div style="display:grid;gap:14px;">
+      ${activities.map(a=>`
+        <div style="background:#fffaf0;border:1px solid #e5d8c5;border-radius:14px;padding:18px;color:#294638;">
+          <h3 style="margin:0 0 12px;">🎄 ${escapeHTML(a.name)}</h3>
+          <p>💰 預算：$${escapeHTML(a.budget)}</p>
+          <p>👥 參加人數：${escapeHTML(a.participant_count)}</p>
+          <p>🎁 已完成：${escapeHTML(a.completed_count)}</p>
+          <p>狀態：${a.status==="collecting"?"🟢 收集中":a.status==="drawn"?"🎉 已抽籤":a.status==="closed"?"🔒 已結束":escapeHTML(a.status)}</p>
+          <p style="font-size:12px;word-break:break-all;">活動代碼：${escapeHTML(a.slug)}</p>
+          ${a.is_test?'<span style="color:#a33;">測試活動</span>':''}
+          <button class="admin-action" onclick="viewParticipants('${escapeHTML(a.id)}')">👥 查看／管理參加者</button>
+          ${a.is_test&&a.status==="collecting"&&Number(a.participant_count)>=2?`
+            <button onclick="drawActivity('${escapeHTML(a.id)}')" style="display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:#294638;color:white;font-size:16px;">🎲 開始抽籤</button>
+          `:''}
+          ${a.status!=="collecting"?`
+            <button class="danger-action" onclick="deleteActivity('${escapeHTML(a.id)}')">🗑️ 刪除此活動</button>
+          `:'<p class="section-note">活動仍在收集中，暫時不能刪除。</p>'}
+          <div id="participants-${escapeHTML(a.id)}" class="hidden" style="margin-top:14px;border-top:1px solid #e5d8c5;padding-top:12px;"></div>
+        </div>
+      `).join("")}
+    </div>`;
   }catch(e){
     box.textContent=e.message;
   }
@@ -514,14 +323,17 @@ async function viewParticipants(activityId){
   }
   panel.classList.remove("hidden");
   panel.textContent="正在載入參加者...";
+
   try{
     const data=await adminCall("participants",{activity_id:activityId});
     const participants=data.participants||[];
     const canEdit=activityStatusMap[activityId]==="collecting";
+
     if(participants.length===0){
       panel.textContent="這個活動目前沒有參加者。";
       return;
     }
+
     panel.innerHTML=`
       <h3>參加者名單（${participants.length} 人）</h3>
       ${!canEdit?'<p class="section-note">活動已抽籤或結束，目前僅提供查看，避免修改已產生的抽籤資料。</p>':'<p class="section-note">活動收集中，可以修改或刪除參加者。</p>'}
@@ -624,7 +436,9 @@ async function drawActivity(activityId){
   const activity=activityDataMap[activityId]||{};
   const activityName=activity.name||"這個活動";
   const activitySlug=activity.slug||"";
+
   if(!confirm(`確定要替「${activityName}」開始抽籤嗎？\n\n活動代碼：${activitySlug}\n\n抽籤完成後，結果將會鎖定，無法重新抽籤。`))return;
+
   try{
     const result=await adminCall("draw",{activity_id:activityId});
     if(result.error)throw new Error(result.error);
