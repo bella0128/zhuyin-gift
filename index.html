@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -6,6 +7,7 @@
 <title>注音交換禮物 🎄</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<style>
 :root {
   --cream: #fbf7ed;
   --paper: #fffdf8;
@@ -322,6 +324,7 @@ hr {
     padding: 11px 13px;
   }
 }
+</style>
 
 </head>
 <body>
@@ -476,7 +479,8 @@ async function getResult() {
     box.textContent = error.message || "查詢失敗，請稍後再試";
   }
 }
-  async function login(){
+
+async function login(){
   const box=document.getElementById("adminMessage");
   try{
     const {data,error}=await db.auth.signInWithPassword({
@@ -581,7 +585,8 @@ async function deleteActivity(activityId){
     alert("刪除失敗：" + e.message);
   }
 }
-  async function viewParticipants(activityId){
+
+async function viewParticipants(activityId){
   const panel = document.getElementById("participants-" + activityId);
   if(!panel) return;
   if(!panel.classList.contains("hidden")){
@@ -675,6 +680,7 @@ async function saveParticipant(activityId, participantId){
     alert("修改失敗：" + e.message);
   }
 }
+
 async function deleteParticipant(activityId, participantId){
   if(!confirm("確定要刪除這位參加者嗎？此操作無法復原。")) return;
   try{
@@ -717,4 +723,4 @@ async function drawActivity(activityId){
 }
 </script>
 </body>
-</html>  
+</html>
