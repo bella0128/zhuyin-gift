@@ -466,6 +466,112 @@ hr {
   }
 }
 
+/* ===== 聖誕繪本裝飾加強 ===== */
+
+/* 頁首的手繪聖誕氛圍 */
+header {
+  background:
+    radial-gradient(circle at 12% 25%, #f3dfb51c 0 3px, transparent 4px),
+    radial-gradient(circle at 85% 30%, #f3dfb51c 0 3px, transparent 4px),
+    linear-gradient(145deg, #294735, #45684b 55%, #294735);
+  background-size: 35px 35px, 43px 43px, auto;
+}
+
+header h1 {
+  background: #ffffff0b;
+  box-shadow: 0 0 0 5px #ffffff08;
+}
+
+/* 卡片標題增加小裝飾 */
+.card h2 {
+  position: relative;
+}
+
+.card h2:after {
+  content: "✧";
+  margin-left: auto;
+  color: #c59a58;
+  font-size: 22px;
+}
+
+/* 第一張卡片：禮物氛圍 */
+.card:nth-child(1) {
+  background:
+    radial-gradient(circle at 95% 5%, #d7ad6720 0 35px, transparent 36px),
+    linear-gradient(145deg, #fffef9, #fff8e9);
+}
+
+/* 第二張卡片：星星氛圍 */
+.card:nth-child(2) {
+  background:
+    radial-gradient(circle at 95% 5%, #b65b5015 0 35px, transparent 36px),
+    linear-gradient(145deg, #fffef9, #fff8e9);
+}
+
+/* 管理卡片：森林氛圍 */
+.card:nth-child(3) {
+  background:
+    radial-gradient(circle at 96% 4%, #52745b18 0 45px, transparent 46px),
+    linear-gradient(145deg, #fffef9, #fff8e9);
+}
+
+/* 輸入框更像紙張 */
+input,
+textarea,
+select {
+  border-radius: 12px 15px 13px 14px;
+}
+
+/* 按鈕增加立體感 */
+button {
+  position: relative;
+  border-radius: 13px 11px 15px 12px;
+  letter-spacing: 1px;
+}
+
+button:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+/* 活動卡片像小卡片 */
+#activities > div > div {
+  position: relative;
+  overflow: hidden;
+}
+
+#activities > div > div:after {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  color: #d2ad70;
+  font-size: 21px;
+  pointer-events: none;
+}
+
+/* 結果區塊 */
+#result {
+  box-shadow: inset 0 0 0 3px #fff9e8;
+}
+
+/* 頁尾提醒 */
+main > .note {
+  color: #756548;
+  letter-spacing: .5px;
+}
+
+/* 手機版裝飾不要太擁擠 */
+@media (max-width: 700px) {
+  .card h2:after {
+    font-size: 18px;
+  }
+
+  #activities > div > div:after {
+    top: 8px;
+    right: 10px;
+  }
+}
+
 </style>
 </head>
 
