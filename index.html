@@ -901,6 +901,45 @@ header::after {
   }
 }
 
+/* ===== 頁首修正：移除多餘的框線 ===== */
+
+/* 修正內側歪斜的虛線框 */
+header::before {
+  transform: none !important;
+  inset: 10px !important;
+  border: 1px dashed rgba(160, 130, 91, .35) !important;
+  border-radius: 20px !important;
+}
+
+/* 標題恢復成單純的文字，不要再像按鈕 */
+header h1 {
+  display: block !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 10px 0 18px !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  transform: none !important;
+}
+
+/* 保留標題的綠色與立體文字效果 */
+header h1 {
+  color: #38583d !important;
+  text-shadow: 2px 2px 0 #e9dfc9 !important;
+}
+
+/* 保留下方的星星裝飾 */
+header::after {
+  content: "✦  ❄  ✧  ❄  ✦" !important;
+  display: block !important;
+  margin-top: 20px !important;
+  color: #bd9656 !important;
+  font-size: 19px !important;
+  letter-spacing: 9px !important;
+}
+
 </style>
 </head>
 
