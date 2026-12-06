@@ -701,6 +701,62 @@ header p {
   }
 }
 
+/* ===== 手繪繪本風格：按鈕 ===== */
+
+button,
+.btn,
+button[type="submit"] {
+  border: 2px solid #526b4b !important;
+  border-radius: 14px 11px 15px 10px !important;
+  box-shadow:
+    2px 3px 0 #d8c9a8,
+    inset 0 0 0 2px rgba(255,255,255,.25) !important;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+button:hover,
+.btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 3px 5px 0 #d8c9a8 !important;
+}
+
+button:active,
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #d8c9a8 !important;
+}
+
+/* ===== 卡片：手繪紙張邊框 ===== */
+
+.card {
+  border: 2px solid #d8c9a8 !important;
+  border-radius: 18px 14px 19px 13px !important;
+  box-shadow:
+    3px 4px 0 rgba(112, 91, 59, .12),
+    inset 0 0 0 3px rgba(255,255,255,.45) !important;
+}
+
+/* ===== 標題：手繪底線 ===== */
+
+h1, h2 {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #c58a68;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+
+/* ===== 輸入框：紙張感 ===== */
+
+input,
+select,
+textarea {
+  border: 1.5px solid #cbbd9f !important;
+  border-radius: 10px 8px 11px 9px !important;
+  background-color: #fffdf7 !important;
+}
+
 </style>
 </head>
 
