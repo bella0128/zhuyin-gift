@@ -7,17 +7,18 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+
 :root {
-  --cream: #fbf3e3;
-  --paper: #fffaf0;
+  --cream: #f8f0df;
+  --paper: #fffdf5;
   --green: #315640;
-  --green2: #496d52;
-  --red: #ad5548;
-  --gold: #d7ad67;
-  --ink: #405044;
-  --muted: #8b806c;
-  --line: #ead9bd;
-  --shadow: 0 12px 30px #5d482018;
+  --green2: #52745b;
+  --red: #b65b50;
+  --gold: #d5ad6e;
+  --ink: #465448;
+  --muted: #8d806c;
+  --line: #e8d6b7;
+  --shadow: 3px 5px 0 #d9c7a8, 0 10px 24px #51432b12;
 }
 
 * {
@@ -31,49 +32,54 @@ html {
 body {
   margin: 0;
   color: var(--ink);
-  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   background-color: var(--cream);
   background-image:
-    radial-gradient(#d8bd8a55 1px, transparent 1px),
-    radial-gradient(#fff 1px, transparent 1px);
-  background-position: 0 0, 12px 12px;
-  background-size: 24px 24px;
+    radial-gradient(#c9aa7650 1px, transparent 1px),
+    radial-gradient(#ffffffaa 1px, transparent 1px);
+  background-size: 22px 22px;
+  background-position: 0 0, 11px 11px;
 }
 
-/* 頁首 */
+/* 聖誕繪本封面 */
 
 header {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   text-align: center;
-  padding: 56px 20px 48px;
+  padding: 65px 20px 55px;
   color: #fff9e9;
-  background: linear-gradient(145deg, #294a38, #3d6449 65%, #294a38);
-  border-bottom: 7px solid #d9b779;
-  box-shadow: 0 5px 18px #3d4b3420;
+  background:
+    radial-gradient(ellipse at 15% 20%, #66836a55, transparent 30%),
+    radial-gradient(ellipse at 85% 75%, #a4a16a30, transparent 32%),
+    linear-gradient(145deg, #294735, #45684b 55%, #294735);
+  border-bottom: 6px solid var(--gold);
+  box-shadow: 0 5px 15px #3d4b3420;
 }
 
 header:before {
-  content: "🎅  🎄  ✨";
+  content: "✦  ❄  ✧";
   position: absolute;
-  left: clamp(8px, 7vw, 100px);
-  top: 22px;
-  font-size: clamp(25px, 4vw, 48px);
-  transform: rotate(-5deg);
-  opacity: .95;
-  pointer-events: none;
+  left: 5%;
+  top: 15px;
+  color: #f4dfb4;
+  font-size: clamp(25px, 5vw, 48px);
+  letter-spacing: 12px;
+  transform: rotate(-8deg);
+  opacity: .9;
 }
 
 header:after {
-  content: "🦌  ⛄  🎁";
+  content: "✧  ❄  ✦";
   position: absolute;
-  right: clamp(8px, 7vw, 100px);
-  bottom: 18px;
-  font-size: clamp(25px, 4vw, 46px);
-  transform: rotate(4deg);
-  opacity: .95;
-  pointer-events: none;
+  right: 5%;
+  bottom: 15px;
+  color: #f4dfb4;
+  font-size: clamp(25px, 5vw, 48px);
+  letter-spacing: 12px;
+  transform: rotate(8deg);
+  opacity: .9;
 }
 
 header h1 {
@@ -81,20 +87,20 @@ header h1 {
   z-index: 1;
   display: inline-block;
   margin: 0;
-  padding: 9px 28px 12px;
-  border: 2px dashed #f4e6c6;
-  border-radius: 24px 18px 26px 17px;
+  padding: 12px 28px 15px;
+  border: 2px dashed #f3dfb8;
+  border-radius: 28px 20px 30px 18px;
   font-family: Georgia, "Noto Sans TC", serif;
   font-size: clamp(27px, 4.5vw, 43px);
   letter-spacing: 3px;
-  text-shadow: 0 2px 0 #203c2b;
+  text-shadow: 2px 3px 0 #203b2a;
 }
 
 header p {
   position: relative;
   z-index: 1;
-  margin: 14px 0 0;
-  color: #f6e8c9;
+  margin: 17px 0 0;
+  color: #f5e6c8;
   font-size: 15px;
   letter-spacing: 2px;
 }
@@ -103,32 +109,35 @@ header p {
 
 main {
   width: min(1120px, calc(100% - 36px));
-  margin: 30px auto 48px;
+  margin: 38px auto 55px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 25px;
   align-items: start;
 }
 
-/* 卡片 */
+/* 手繪紙張卡片 */
 
 .card {
   position: relative;
   min-width: 0;
+  padding: 28px;
   margin: 0;
-  padding: 25px;
-  background: linear-gradient(145deg, #fffdf7, #fff8e9);
-  border: 2px solid #ead8b9;
-  border-radius: 25px 20px 26px 19px;
+  background:
+    radial-gradient(#ead8b522 .8px, transparent .8px),
+    linear-gradient(145deg, #fffef9, #fff8e9);
+  background-size: 12px 12px, auto;
+  border: 2px solid #dfcba8;
+  border-radius: 25px 19px 27px 20px;
   box-shadow: var(--shadow);
 }
 
 .card:before {
   content: "";
   position: absolute;
-  inset: 7px;
-  border: 1px dashed #e8c991;
-  border-radius: 18px 14px 19px 13px;
+  inset: 8px;
+  border: 1.5px dashed #dfc59b;
+  border-radius: 18px 14px 20px 15px;
   pointer-events: none;
 }
 
@@ -139,10 +148,10 @@ main {
 .card h2 {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin: 0 0 18px;
-  padding: 0 0 13px;
-  border-bottom: 1px dashed #dfc99f;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0 0 14px;
+  border-bottom: 2px dashed #e3cfaa;
   color: var(--green);
   font-size: 21px;
   letter-spacing: 1px;
@@ -150,14 +159,14 @@ main {
 
 .card h3 {
   color: var(--green);
-  margin: 18px 0 10px;
+  margin: 20px 0 10px;
 }
 
 .card:nth-child(3) {
   grid-column: 1 / -1;
 }
 
-/* 表單 */
+/* 表單欄位 */
 
 input,
 textarea,
@@ -166,10 +175,10 @@ button {
   display: block;
   width: 100%;
   max-width: 100%;
-  margin: 7px 0;
-  padding: 12px 14px;
-  border: 1.5px solid #e5d5b8;
-  border-radius: 13px;
+  margin: 9px 0;
+  padding: 13px 15px;
+  border: 1.5px solid #e3d2b4;
+  border-radius: 14px;
   font: inherit;
   font-size: 15px;
 }
@@ -177,49 +186,50 @@ button {
 input,
 textarea,
 select {
-  background: #fffdf7;
+  background: #fffefa;
   color: var(--ink);
-  box-shadow: inset 0 1px 3px #6d58300b;
+  box-shadow: inset 0 2px 4px #5b4b2b0a;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #a09580;
+  color: #a99a80;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
-  outline: 3px solid #d9bd8255;
+  outline: 3px solid #d9bd8250;
   border-color: var(--gold);
 }
 
 textarea {
-  min-height: 88px;
+  min-height: 95px;
   resize: vertical;
 }
 
-/* 按鈕 */
+/* 手繪感按鈕 */
 
 button {
-  border: 2px solid #e9d5aa;
+  border: 2px solid #e8d3a9;
+  border-radius: 14px 12px 16px 11px;
   background: var(--green);
-  color: #fff9e9;
+  color: #fffaf0;
   font-weight: 700;
   letter-spacing: .5px;
   cursor: pointer;
-  box-shadow: 0 3px 0 #24412f;
-  transition: transform .15s, filter .15s, box-shadow .15s;
+  box-shadow: 0 4px 0 #24412f;
+  transition: transform .15s, box-shadow .15s, filter .15s;
 }
 
 button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 #24412f;
+  filter: brightness(1.1);
+  transform: translateY(-2px) rotate(-.3deg);
+  box-shadow: 0 6px 0 #24412f;
 }
 
 button:active {
-  transform: translateY(1px);
+  transform: translateY(2px);
   box-shadow: 0 1px 0 #24412f;
 }
 
@@ -228,19 +238,33 @@ button:disabled {
   cursor: not-allowed;
 }
 
+.admin-action {
+  background: #617d66;
+}
+
+.danger-action {
+  background: var(--red);
+  box-shadow: 0 4px 0 #783b35;
+}
+
+.secondary-action {
+  background: #918366;
+  box-shadow: 0 4px 0 #695d46;
+}
+
 /* 查詢結果 */
 
 #result {
   background: #fff4dc;
-  border: 1px dashed #dfbd7d;
-  border-radius: 16px;
-  padding: 13px 16px;
-  margin-top: 13px;
+  border: 2px dashed #dfbd7d;
+  border-radius: 17px;
+  padding: 15px 17px;
+  margin-top: 14px;
 }
 
 .result {
   white-space: pre-wrap;
-  line-height: 1.55;
+  line-height: 1.65;
   overflow-wrap: anywhere;
   margin-top: 10px;
 }
@@ -252,8 +276,8 @@ button:disabled {
 }
 
 #result p {
-  margin: 5px 0;
-  line-height: 1.55;
+  margin: 6px 0;
+  line-height: 1.6;
   font-size: 14px;
 }
 
@@ -268,61 +292,45 @@ main > .note {
   grid-column: 1 / -1;
   text-align: center;
   margin: 0;
-  padding: 12px 16px;
-  background: #f5e7ca;
-  border: 1px dashed #d8bd8a;
-  border-radius: 30px;
+  padding: 14px 16px;
+  background: #f2e4c8;
+  border: 2px dashed #d5bd91;
+  border-radius: 25px;
 }
 
 .hidden {
   display: none !important;
 }
 
-/* 主辦方管理 */
-
-.admin-action {
-  background: #617b68;
-}
-
-.danger-action {
-  background: var(--red);
-  box-shadow: 0 3px 0 #783b35;
-}
-
-.secondary-action {
-  background: #918366;
-  box-shadow: 0 3px 0 #695d46;
-}
-
-/* 參加者 */
+/* 參加者管理 */
 
 .participant-card {
   background: #fffdf7;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 14px;
-  margin: 10px 0;
-  box-shadow: 0 3px 10px #5d48200a;
+  border: 1.5px solid var(--line);
+  border-radius: 17px 13px 18px 14px;
+  padding: 15px;
+  margin: 12px 0;
+  box-shadow: 2px 3px 0 #e9ddc8;
 }
 
 .participant-card p {
-  margin: 4px 0;
-  line-height: 1.55;
+  margin: 5px 0;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
 .edit-panel {
   background: #f8f0df;
-  border: 1px dashed #dfc99f;
-  border-radius: 13px;
-  padding: 13px;
-  margin-top: 10px;
+  border: 1.5px dashed #d8c29b;
+  border-radius: 15px;
+  padding: 14px;
+  margin-top: 12px;
 }
 
 .edit-panel label {
   display: block;
   font-size: 13px;
-  margin-top: 7px;
+  margin-top: 8px;
   color: var(--green);
   font-weight: 700;
 }
@@ -330,32 +338,32 @@ main > .note {
 .edit-panel input,
 .edit-panel textarea,
 .edit-panel select {
-  margin: 4px 0 8px;
+  margin: 5px 0 9px;
 }
 
 /* 活動清單 */
 
 #activities > div {
-  gap: 12px !important;
+  gap: 14px !important;
 }
 
 #activities > div > div {
-  border-radius: 16px !important;
-  padding: 16px !important;
-  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  padding: 18px !important;
+  border: 1.5px solid var(--line) !important;
   background: #fffaf0 !important;
-  box-shadow: 0 4px 12px #5d48200a;
+  box-shadow: 3px 4px 0 #e9dcc4;
 }
 
 #activities p {
-  margin: 5px 0;
-  line-height: 1.55;
+  margin: 6px 0;
+  line-height: 1.6;
 }
 
 hr {
   border: 0;
-  border-top: 1px dashed #dfc99f;
-  margin: 20px 0;
+  border-top: 2px dashed #dfc99f;
+  margin: 22px 0;
 }
 
 #adminPanel {
@@ -386,22 +394,26 @@ hr {
 
 @media (max-width: 700px) {
   header {
-    padding: 42px 15px 38px;
+    padding: 45px 15px 40px;
   }
 
   header:before {
-    left: 8px;
-    top: 10px;
+    left: 5px;
+    top: 8px;
+    font-size: 23px;
+    letter-spacing: 5px;
   }
 
   header:after {
-    right: 8px;
-    bottom: 8px;
+    right: 5px;
+    bottom: 7px;
+    font-size: 23px;
+    letter-spacing: 5px;
   }
 
   header h1 {
-    padding: 8px 14px;
-    font-size: 27px;
+    padding: 9px 13px 11px;
+    font-size: 26px;
     letter-spacing: 1px;
   }
 
@@ -412,21 +424,21 @@ hr {
 
   main {
     width: calc(100% - 22px);
-    margin: 17px auto 30px;
+    margin: 20px auto 32px;
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 17px;
   }
 
   .card,
   .card:nth-child(3) {
     grid-column: auto;
-    padding: 19px 17px;
-    border-radius: 19px;
+    padding: 21px 17px;
+    border-radius: 20px;
   }
 
   .card h2 {
     font-size: 19px;
-    margin-bottom: 13px;
+    margin-bottom: 15px;
   }
 
   input,
@@ -434,16 +446,16 @@ hr {
   select,
   button {
     font-size: 15px;
-    padding: 11px 12px;
+    padding: 12px;
   }
 
   main > .note {
     grid-column: auto;
-    padding: 10px 12px;
+    padding: 11px 12px;
   }
 
   #result {
-    padding: 11px 12px;
+    padding: 12px;
   }
 }
 
@@ -453,6 +465,7 @@ hr {
     transition: none !important;
   }
 }
+
 </style>
 </head>
 
