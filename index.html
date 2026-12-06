@@ -63,7 +63,7 @@ button:disabled{opacity:.5}
 <section class="card">
   <h2>🎅 查詢抽籤結果</h2>
   <input id="activitySlug" placeholder="輸入活動代碼">
-  <input id="nickname" placeholder="輸入自己的報名暱稱">
+  <input id="legalName" placeholder="輸入自己的真實姓名">
   <button onclick="getResult()">🎁 查詢我的交換對象</button>
   <div id="result" class="result"></div>
 </section>
@@ -148,71 +148,40 @@ async function register(){
   }
 }
 
-async function getResult(){
+async function getResult() {
   const box = document.getElementById("result");
   box.textContent = "查詢中...";
 
-  try{
+  try {
     const data = await callFunction("public-activity", {
       activity_slug: document.getElementById("activitySlug").value.trim(),
-      alias: document.getElementById("nickname").value.trim()
+      legal_name: document.getElementById("legalName").value.trim()
     });
-
-    if(data.error){
-      throw new Error(data.error);
-    }
 
     const r = data.result;
 
     const escapeHTML = value =>
-      String(value ?? "未提供").replace(/[&<>"']/g, c => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
+      String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
       })[c]);
 
     box.innerHTML = `
-      <div style="
-        background:#fffaf0;
-        border:2px solid #d8c7a5;
-        border-radius:16px;
-        padding:20px;
-        color:#294638;
-        margin-top:16px;
-      ">
-        <h2 style="text-align:center;">🎁 你的交換對象</h2>
-
-        <div style="
-          background:#294638;
-          color:white;
-          padding:16px;
-          border-radius:12px;
-          text-align:center;
-        ">
-          <div>交換對象暱稱</div>
-          <div style="font-size:26px;font-weight:bold;">
-            ${escapeHTML(r.alias)}
-          </div>
-        </div>
-
-        <p>💌 <b>注音願望：</b>${escapeHTML(r.wish)}</p>
-        <p>🔍 <b>願望提示：</b>${escapeHTML(r.hint)}</p>
-        <p>📦 <b>交付方式：</b>${escapeHTML(r.delivery)}</p>
-        <p>📍 <b>收件地點：</b>${escapeHTML(r.pickup)}</p>
-
-        ${r.other_delivery ? `
-          <p>📝 <b>其他交付說明：</b>${escapeHTML(r.other_delivery)}</p>
-        ` : ''}
-
-        <p style="text-align:center;color:#8b3545;">
-          ✨ 好好準備你的交換禮物吧！
-        </p>
-      </div>
+      <h3>🎉 查詢成功！</h3>
+      <p>你的交換對象：${escapeHTML(r.alias)}</p>
+      <p>希望收到的禮物：${escapeHTML(r.wish)}</p>
+      <p>提示：${escapeHTML(r.hint || "沒有提供")}</p>
+      <p>交付方式：${escapeHTML(r.delivery)}</p>
+      <p>交付地點：${escapeHTML(r.pickup || "沒有提供")}</p>
+      ${r.other_delivery
+        ? `<p>其他交付方式：${escapeHTML(r.other_delivery)}</p>`
+        : ""}
     `;
-  }catch(e){
-    box.textContent="查詢失敗："+e.message;
+  } catch (error) {
+    box.textContent = error.message || "查詢失敗，請稍後再試";
   }
 }
   async function login(){
