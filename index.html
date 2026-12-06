@@ -825,6 +825,27 @@ hr {
   padding: 2px 0;
   line-height: 1.4 !important;
 }
+  /* 修正活動卡片上下空白過大的問題 */
+#activities > div > div {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 10px !important;
+}
+
+/* 活動卡片內的文字間距 */
+#activities > div > div p {
+  margin: 4px 0 !important;
+  line-height: 1.4 !important;
+}
+
+/* 活動代碼與活動名稱 */
+#activities > div > div > div {
+  margin-top: 6px;
+}
 </style>
 </head>
 
