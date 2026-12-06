@@ -572,6 +572,135 @@ main > .note {
   }
 }
 
+/* ===== 聖誕繪本插畫裝飾 ===== */
+
+/* 頁首裝飾 */
+header:before {
+  content: "🎄  ✦  ❄";
+  font-size: clamp(28px, 5vw, 48px);
+  opacity: .95;
+  transform: rotate(-8deg);
+}
+
+header:after {
+  content: "🎁  ✧  🦌";
+  font-size: clamp(28px, 5vw, 46px);
+  opacity: .95;
+  transform: rotate(7deg);
+}
+
+/* 卡片角落的小插畫 */
+.card {
+  overflow: hidden;
+}
+
+.card:nth-child(1):after {
+  content: "🎁";
+  position: absolute;
+  right: 22px;
+  bottom: 13px;
+  font-size: 32px;
+  opacity: .16;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.card:nth-child(2):after {
+  content: "⭐";
+  position: absolute;
+  right: 22px;
+  bottom: 13px;
+  font-size: 30px;
+  opacity: .2;
+  transform: rotate(10deg);
+  pointer-events: none;
+}
+
+.card:nth-child(3):after {
+  content: "🌲";
+  position: absolute;
+  right: 22px;
+  bottom: 13px;
+  font-size: 34px;
+  opacity: .15;
+  pointer-events: none;
+}
+
+/* 標題的小星星 */
+.card h2:after {
+  content: "✧";
+  color: #c49a58;
+  font-size: 23px;
+}
+
+/* 按鈕的小細節 */
+button {
+  border-radius: 15px 12px 16px 12px;
+  text-shadow: 0 1px 1px #203b2a55;
+}
+
+/* 手機版縮小裝飾 */
+@media (max-width: 700px) {
+  .card:nth-child(1):after,
+  .card:nth-child(2):after,
+  .card:nth-child(3):after {
+    font-size: 25px;
+    right: 15px;
+    bottom: 8px;
+  }
+}
+
+/* ===== 聖誕故事書封面 ===== */
+
+header {
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at 10% 30%, #fff5d52b 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 25%, #fff5d52b 0 3px, transparent 4px),
+    radial-gradient(circle at 25% 80%, #fff5d52b 0 2px, transparent 3px),
+    linear-gradient(145deg, #294735, #45684b 55%, #294735);
+  background-size: 42px 42px, 48px 48px, 35px 35px, auto;
+}
+
+header h1 {
+  background: #fff9e914;
+  border: 2px dashed #f1dfbc;
+  border-radius: 25px 18px 28px 20px;
+  padding: 15px 30px;
+  box-shadow: 0 5px 0 #203b2a55;
+}
+
+header p {
+  background: #fff9e914;
+  border-radius: 30px;
+  padding: 7px 17px;
+}
+
+/* 小裝飾的立體感 */
+.card {
+  box-shadow:
+    3px 5px 0 #d9c7a8,
+    0 10px 24px #51432b12;
+}
+
+.card h2 {
+  text-shadow: 1px 1px 0 #e9dec8;
+}
+
+@media (max-width: 700px) {
+  header {
+    min-height: 205px;
+  }
+
+  header h1 {
+    padding: 11px 15px;
+  }
+}
+
 </style>
 </head>
 
