@@ -5,38 +5,330 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>注音交換禮物 🎄</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f8f5ed;color:#304b3c;font-family:Arial,sans-serif}
-header{text-align:center;padding:45px 15px;background:#304b3c;color:#fff}
-header h1{font-size:30px;margin:0 0 12px}
-header p{margin:0;color:#e8ddc7}
-main{max-width:600px;margin:25px auto;padding:0 16px}
-.card{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
-h2{font-size:19px;margin-top:0;color:#8c4141}
-input,textarea,select,button{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
-textarea{min-height:80px}
-button{background:#304b3c;color:white;border:0;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.note{font-size:13px;color:#777;line-height:1.6}
-.result{white-space:pre-wrap;line-height:1.8;margin-top:12px}
-.hidden{display:none}
-.admin-action{margin-top:10px;background:#526b5b}
-.danger-action{background:#9b4545}
-.secondary-action{background:#7b765f}
-.participant-card{background:#fff;border:1px solid #e5d8c5;border-radius:12px;padding:14px;margin:10px 0}
-.participant-card p{margin:6px 0;overflow-wrap:anywhere}
-.edit-panel{background:#f8f5ed;border-radius:10px;padding:12px;margin-top:10px}
-.edit-panel label{display:block;font-size:13px;margin-top:7px;color:#526b5b}
-.edit-panel input,.edit-panel textarea,.edit-panel select{margin:4px 0 8px}
-.section-note{font-size:13px;color:#777;line-height:1.6}
-</style>
+
+:root {
+  --cream: #fbf7ed;
+  --paper: #fffdf8;
+  --green: #355b48;
+  --green-light: #e8efe5;
+  --red: #a64f4b;
+  --gold: #d4ad68;
+  --ink: #39483d;
+  --muted: #817e72;
+  --line: #eee5d6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 12%, #f2e8d7 0 2px, transparent 3px),
+    radial-gradient(circle at 90% 25%, #f2e8d7 0 2px, transparent 3px),
+    var(--cream);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+}
+
+header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 58px 20px 52px;
+  color: #fffaf0;
+  background: var(--green);
+  border-bottom: 6px solid var(--gold);
+}
+
+header::before,
+header::after {
+  position: absolute;
+  font-size: 42px;
+  opacity: .85;
+  pointer-events: none;
+}
+
+header::before {
+  content: "🎁";
+  left: 9%;
+  top: 28px;
+  transform: rotate(-12deg);
+}
+
+header::after {
+  content: "⭐";
+  right: 10%;
+  bottom: 25px;
+  transform: rotate(12deg);
+}
+
+header h1 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(27px, 4vw, 38px);
+  margin: 0 0 12px;
+  letter-spacing: 2px;
+}
+
+header p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #f1e6d2;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+main {
+  width: min(1040px, calc(100% - 32px));
+  margin: 32px auto 55px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  min-width: 0;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 25px;
+  margin: 0;
+  box-shadow: 0 5px 18px #57472b0c;
+}
+
+.card h2 {
+  font-size: 20px;
+  color: var(--red);
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #e8d9c5;
+}
+
+.card h3 {
+  color: var(--green);
+}
+
+.card:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+input,
+textarea,
+select,
+button {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 6px 0;
+  border: 1px solid #e5dfd3;
+  border-radius: 11px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  background: #fffefa;
+  color: var(--ink);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #d8c29b;
+  border-color: var(--gold);
+}
+
+textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform .15s, opacity .15s;
+}
+
+button:hover {
+  opacity: .9;
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.note,
+.section-note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+main > .note {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin: 0;
+}
+
+.result {
+  white-space: pre-wrap;
+  line-height: 1.55;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+
+#result {
+  background: #f8f5ec;
+  border: 1px solid #eee5d6;
+  border-radius: 13px;
+  padding: 13px 16px;
+  margin-top: 14px;
+}
+
+#result h3 {
+  font-size: 17px;
+  margin: 0 0 10px;
+  color: var(--green);
+}
+
+#result p {
+  margin: 5px 0;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.hidden {
+  display: none;
+}
+
+.admin-action {
+  margin-top: 10px;
+  background: #617b68;
+}
+
+.danger-action {
+  background: #a64f4b;
+}
+
+.secondary-action {
+  background: #8b8066;
+}
+
+.participant-card {
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.participant-card p {
+  margin: 4px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.edit-panel {
+  background: #f8f5ed;
+  border-radius: 10px;
+  padding: 13px;
+  margin-top: 10px;
+}
+
+.edit-panel label {
+  display: block;
+  font-size: 13px;
+  margin-top: 7px;
+  color: var(--green);
+}
+
+.edit-panel input,
+.edit-panel textarea,
+.edit-panel select {
+  margin: 4px 0 8px;
+}
+
+#activities > div {
+  gap: 12px !important;
+}
+
+#activities > div > div {
+  border-radius: 15px !important;
+  padding: 16px !important;
+  border-color: var(--line) !important;
+}
+
+#activities p {
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+hr {
+  border: 0;
+  border-top: 1px dashed var(--line);
+  margin: 20px 0;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 43px 18px 38px;
+  }
+
+  header::before,
+  header::after {
+    font-size: 29px;
+  }
+
+  main {
+    width: calc(100% - 24px);
+    margin: 18px auto 35px;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    padding: 19px;
+    border-radius: 16px;
+  }
+
+  .card:nth-child(3),
+  main > .note {
+    grid-column: auto;
+  }
+
+  .card h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-size: 15px;
+  }
+
+  #result {
+    padding: 11px 13px;
+  }
+}
+
 </head>
 <body>
 
 <header>
-<h1>🎄 注音交換禮物</h1>
-<p>讓每一份心意，都找到它的主人。</p>
+  <h1>🎄 注音交換禮物 🎁</h1>
+  <p>讓每一份心意，都找到它的主人。</p>
 </header>
 
 <main>
