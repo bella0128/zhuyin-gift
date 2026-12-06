@@ -871,49 +871,17 @@ hr {
   padding: 3px 0 !important;
   line-height: 1.5 !important;
 }
-  /* 查詢結果：更緊湊的間距 */
-#result .result {
-  line-height: 1.2 !important;
-  margin-top: 3px !important;
+/* 查詢結果文字間距 */
+#result .result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
-#result .result p,
-#result p {
+#result .result-info p {
   margin: 0 !important;
-  padding: 2px 0 !important;
+  padding: 1px 0 !important;
   line-height: 1.25 !important;
-}
-
-#result h3 {
-  margin-bottom: 4px !important;
-  line-height: 1.2 !important;
-}
-  /* 查詢結果：極緊湊版 */
-#result {
-  padding-top: 10px !important;
-  padding-bottom: 10px !important;
-}
-
-#result .result {
-  line-height: 1.05 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-#result .result p,
-#result p {
-  margin: 0 !important;
-  padding: 0 !important;
-  line-height: 1.15 !important;
-}
-
-#result .result br {
-  line-height: 1 !important;
-}
-
-#result h3 {
-  margin: 0 0 3px !important;
-  line-height: 1.1 !important;
 }
 </style>
 </head>
@@ -1061,6 +1029,7 @@ async function register() {
 
 /* 查詢抽籤結果 */
 
+
 async function getResult() {
   const box = document.getElementById("result");
   box.textContent = "查詢中...";
@@ -1084,20 +1053,23 @@ async function getResult() {
 
     box.innerHTML = `
       <h3>🎉 查詢成功！</h3>
-      <p><strong>你的交換對象：</strong>${escapeHTML(r.alias)}</p>
-      <p><strong>希望收到的禮物：</strong>${escapeHTML(r.wish)}</p>
-      <p><strong>提示：</strong>${escapeHTML(r.hint || "沒有提供")}</p>
-      <p><strong>交付方式：</strong>${escapeHTML(r.delivery)}</p>
-      <p><strong>交付地點：</strong>${escapeHTML(r.pickup || "沒有提供")}</p>
-      ${r.other_delivery
-        ? `<p><strong>其他交付方式：</strong>${escapeHTML(r.other_delivery)}</p>`
-        : ""}
+      <div class="result-info">
+        <p><strong>你的交換對象：</strong>${escapeHTML(r.alias)}</p>
+        <p><strong>希望收到的禮物：</strong>${escapeHTML(r.wish)}</p>
+        <p><strong>提示：</strong>${escapeHTML(r.hint || "沒有提供")}</p>
+        <p><strong>交付方式：</strong>${escapeHTML(r.delivery)}</p>
+        <p><strong>交付地點：</strong>${escapeHTML(r.pickup || "沒有提供")}</p>
+        ${r.other_delivery
+          ? `<p><strong>其他交付方式：</strong>${escapeHTML(r.other_delivery)}</p>`
+          : ""}
+      </div>
     `;
 
   } catch(error) {
     box.textContent = error.message || "查詢失敗，請稍後再試";
   }
 }
+
 
 /* 主辦方登入 */
 
