@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -5,457 +6,279 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>注音交換禮物 🎄</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --cream: #fbf3e3;
-  --paper: #fffaf0;
-  --green: #315640;
-  --green2: #496d52;
-  --red: #ad5548;
-  --gold: #d7ad67;
-  --ink: #405044;
-  --muted: #8b806c;
-  --line: #ead9bd;
-  --shadow: 0 12px 30px #5d482018;
+:root{
+  --cream:#fbf3e3;
+  --paper:#fffaf0;
+  --green:#315640;
+  --green2:#496d52;
+  --red:#ad5548;
+  --gold:#d7ad67;
+  --ink:#405044;
+  --muted:#8b806c;
+  --line:#ead9bd;
+  --shadow:0 12px 30px #5d482018;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  color: var(--ink);
-  font-family: "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
-  background-color: var(--cream);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;
+  background-color:var(--cream);
   background-image:
-    radial-gradient(#d8bd8a55 1px, transparent 1px),
-    radial-gradient(#fff 1px, transparent 1px);
-  background-position: 0 0, 12px 12px;
-  background-size: 24px 24px;
+    radial-gradient(#d8bd8a55 1px,transparent 1px),
+    radial-gradient(#fff 1px,transparent 1px);
+  background-position:0 0,12px 12px;
+  background-size:24px 24px;
 }
-
-/* 頁首 */
-
-header {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  text-align: center;
-  padding: 56px 20px 48px;
-  color: #fff9e9;
-  background: linear-gradient(145deg, #294a38, #3d6449 65%, #294a38);
-  border-bottom: 7px solid #d9b779;
-  box-shadow: 0 5px 18px #3d4b3420;
+header{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  text-align:center;
+  padding:56px 20px 48px;
+  color:#fff9e9;
+  background:linear-gradient(145deg,#294a38,#3d6449 65%,#294a38);
+  border-bottom:7px solid #d9b779;
+  box-shadow:0 5px 18px #3d4b3420;
 }
-
-header:before {
-  content: "🎅  🎄  ✨";
-  position: absolute;
-  left: clamp(8px, 7vw, 100px);
-  top: 22px;
-  font-size: clamp(25px, 4vw, 48px);
-  transform: rotate(-5deg);
-  opacity: .95;
-  pointer-events: none;
+header:before{
+  content:"🎅  🎄  ✨";
+  position:absolute;
+  left:clamp(8px,7vw,100px);
+  top:22px;
+  font-size:clamp(25px,4vw,48px);
+  transform:rotate(-5deg);
+  opacity:.95;
+  pointer-events:none;
 }
-
-header:after {
-  content: "🦌  ⛄  🎁";
-  position: absolute;
-  right: clamp(8px, 7vw, 100px);
-  bottom: 18px;
-  font-size: clamp(25px, 4vw, 46px);
-  transform: rotate(4deg);
-  opacity: .95;
-  pointer-events: none;
+header:after{
+  content:"🦌  ⛄  🎁";
+  position:absolute;
+  right:clamp(8px,7vw,100px);
+  bottom:18px;
+  font-size:clamp(25px,4vw,46px);
+  transform:rotate(4deg);
+  opacity:.95;
+  pointer-events:none;
 }
-
-header h1 {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  margin: 0;
-  padding: 9px 28px 12px;
-  border: 2px dashed #f4e6c6;
-  border-radius: 24px 18px 26px 17px;
-  font-family: Georgia, "Noto Sans TC", serif;
-  font-size: clamp(27px, 4.5vw, 43px);
-  letter-spacing: 3px;
-  text-shadow: 0 2px 0 #203c2b;
+header h1{
+  position:relative;
+  z-index:1;
+  display:inline-block;
+  margin:0;
+  padding:9px 28px 12px;
+  border:2px dashed #f4e6c6;
+  border-radius:24px 18px 26px 17px;
+  font-family:Georgia,"Noto Sans TC",serif;
+  font-size:clamp(27px,4.5vw,43px);
+  letter-spacing:3px;
+  text-shadow:0 2px 0 #203c2b;
 }
-
-header p {
-  position: relative;
-  z-index: 1;
-  margin: 14px 0 0;
-  color: #f6e8c9;
-  font-size: 15px;
-  letter-spacing: 2px;
+header p{
+  position:relative;
+  z-index:1;
+  margin:14px 0 0;
+  color:#f6e8c9;
+  font-size:15px;
+  letter-spacing:2px;
 }
-
-/* 主要版面 */
-
-main {
-  width: min(1120px, calc(100% - 36px));
-  margin: 30px auto 48px;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  align-items: start;
+main{
+  width:min(1120px,calc(100% - 36px));
+  margin:30px auto 48px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+  align-items:start;
 }
-
-/* 卡片 */
-
-.card {
-  position: relative;
-  min-width: 0;
-  margin: 0;
-  padding: 25px;
-  background: linear-gradient(145deg, #fffdf7, #fff8e9);
-  border: 2px solid #ead8b9;
-  border-radius: 25px 20px 26px 19px;
-  box-shadow: var(--shadow);
+.card{
+  position:relative;
+  min-width:0;
+  margin:0;
+  padding:25px;
+  background:linear-gradient(145deg,#fffdf7,#fff8e9);
+  border:2px solid #ead8b9;
+  border-radius:25px 20px 26px 19px;
+  box-shadow:var(--shadow);
 }
-
-.card:before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px dashed #e8c991;
-  border-radius: 18px 14px 19px 13px;
-  pointer-events: none;
+.card:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px dashed #e8c991;
+  border-radius:18px 14px 19px 13px;
+  pointer-events:none;
 }
-
-.card > * {
-  position: relative;
+.card>*{position:relative}
+.card h2{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 18px;
+  padding:0 0 13px;
+  border-bottom:1px dashed #dfc99f;
+  color:var(--green);
+  font-size:21px;
+  letter-spacing:1px;
 }
-
-.card h2 {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 18px;
-  padding: 0 0 13px;
-  border-bottom: 1px dashed #dfc99f;
-  color: var(--green);
-  font-size: 21px;
-  letter-spacing: 1px;
+.card h3{color:var(--green);margin:18px 0 10px}
+.card:nth-child(3){grid-column:1/-1}
+input,textarea,select,button{
+  display:block;
+  width:100%;
+  max-width:100%;
+  margin:7px 0;
+  padding:12px 14px;
+  border:1.5px solid #e5d5b8;
+  border-radius:13px;
+  font:inherit;
+  font-size:15px;
 }
-
-.card h3 {
-  color: var(--green);
-  margin: 18px 0 10px;
+input,textarea,select{
+  background:#fffdf7;
+  color:var(--ink);
+  box-shadow:inset 0 1px 3px #6d58300b;
 }
-
-.card:nth-child(3) {
-  grid-column: 1 / -1;
+input::placeholder,textarea::placeholder{color:#a09580}
+input:focus,textarea:focus,select:focus{
+  outline:3px solid #d9bd8255;
+  border-color:var(--gold);
 }
-
-/* 表單 */
-
-input,
-textarea,
-select,
-button {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  margin: 7px 0;
-  padding: 12px 14px;
-  border: 1.5px solid #e5d5b8;
-  border-radius: 13px;
-  font: inherit;
-  font-size: 15px;
+textarea{min-height:88px;resize:vertical}
+button{
+  border:2px solid #e9d5aa;
+  background:var(--green);
+  color:#fff9e9;
+  font-weight:700;
+  letter-spacing:.5px;
+  cursor:pointer;
+  box-shadow:0 3px 0 #24412f;
+  transition:transform .15s,filter .15s,box-shadow .15s;
 }
-
-input,
-textarea,
-select {
-  background: #fffdf7;
-  color: var(--ink);
-  box-shadow: inset 0 1px 3px #6d58300b;
+button:hover{
+  filter:brightness(1.08);
+  transform:translateY(-2px);
+  box-shadow:0 5px 0 #24412f;
 }
-
-input::placeholder,
-textarea::placeholder {
-  color: #a09580;
+button:active{
+  transform:translateY(1px);
+  box-shadow:0 1px 0 #24412f;
 }
-
-input:focus,
-textarea:focus,
-select:focus {
-  outline: 3px solid #d9bd8255;
-  border-color: var(--gold);
+button:disabled{opacity:.5;cursor:not-allowed}
+#result{
+  background:#fff4dc;
+  border:1px dashed #dfbd7d;
+  border-radius:16px;
+  padding:13px 16px;
+  margin-top:13px;
 }
-
-textarea {
-  min-height: 88px;
-  resize: vertical;
+.result{
+  white-space:pre-wrap;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  margin-top:10px;
 }
-
-/* 按鈕 */
-
-button {
-  border: 2px solid #e9d5aa;
-  background: var(--green);
-  color: #fff9e9;
-  font-weight: 700;
-  letter-spacing: .5px;
-  cursor: pointer;
-  box-shadow: 0 3px 0 #24412f;
-  transition: transform .15s, filter .15s, box-shadow .15s;
+#result h3{font-size:17px;margin:0 0 8px;color:var(--green)}
+#result p{margin:5px 0;line-height:1.55;font-size:14px}
+.note,.section-note{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
 }
-
-button:hover {
-  filter: brightness(1.08);
-  transform: translateY(-2px);
-  box-shadow: 0 5px 0 #24412f;
+main>.note{
+  grid-column:1/-1;
+  text-align:center;
+  margin:0;
+  padding:12px 16px;
+  background:#f5e7ca;
+  border:1px dashed #d8bd8a;
+  border-radius:30px;
 }
-
-button:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 #24412f;
+.hidden{display:none!important}
+.admin-action{background:#617b68}
+.danger-action{
+  background:var(--red);
+  box-shadow:0 3px 0 #783b35;
 }
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
+.secondary-action{
+  background:#918366;
+  box-shadow:0 3px 0 #695d46;
 }
-
-/* 查詢結果 */
-
-#result {
-  background: #fff4dc;
-  border: 1px dashed #dfbd7d;
-  border-radius: 16px;
-  padding: 13px 16px;
-  margin-top: 13px;
+.participant-card{
+  background:#fffdf7;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:14px;
+  margin:10px 0;
+  box-shadow:0 3px 10px #5d48200a;
 }
-
-.result {
-  white-space: pre-wrap;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-  margin-top: 10px;
+.participant-card p{
+  margin:4px 0;
+  line-height:1.55;
+  overflow-wrap:anywhere;
 }
-
-#result h3 {
-  font-size: 17px;
-  margin: 0 0 8px;
-  color: var(--green);
+.edit-panel{
+  background:#f8f0df;
+  border:1px dashed #dfc99f;
+  border-radius:13px;
+  padding:13px;
+  margin-top:10px;
 }
-
-#result p {
-  margin: 5px 0;
-  line-height: 1.55;
-  font-size: 14px;
+.edit-panel label{
+  display:block;
+  font-size:13px;
+  margin-top:7px;
+  color:var(--green);
+  font-weight:700;
 }
-
-.note,
-.section-note {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.7;
+.edit-panel input,.edit-panel textarea,.edit-panel select{
+  margin:4px 0 8px;
 }
-
-main > .note {
-  grid-column: 1 / -1;
-  text-align: center;
-  margin: 0;
-  padding: 12px 16px;
-  background: #f5e7ca;
-  border: 1px dashed #d8bd8a;
-  border-radius: 30px;
+#activities>div{gap:12px!important}
+#activities>div>div{
+  border-radius:16px!important;
+  padding:16px!important;
+  border:1px solid var(--line)!important;
+  background:#fffaf0!important;
+  box-shadow:0 4px 12px #5d48200a!important;
 }
-
-.hidden {
-  display: none !important;
+#activities p{margin:5px 0;line-height:1.55}
+hr{border:0;border-top:1px dashed #dfc99f;margin:20px 0}
+#adminPanel{padding-top:2px}
+#adminPanel h3{padding-left:2px}
+@media(min-width:900px){
+  main{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card:nth-child(3){grid-column:1/-1}
+  #adminPanel{display:block}
 }
-
-/* 主辦方管理 */
-
-.admin-action {
-  background: #617b68;
-}
-
-.danger-action {
-  background: var(--red);
-  box-shadow: 0 3px 0 #783b35;
-}
-
-.secondary-action {
-  background: #918366;
-  box-shadow: 0 3px 0 #695d46;
-}
-
-/* 參加者 */
-
-.participant-card {
-  background: #fffdf7;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  padding: 14px;
-  margin: 10px 0;
-  box-shadow: 0 3px 10px #5d48200a;
-}
-
-.participant-card p {
-  margin: 4px 0;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-}
-
-.edit-panel {
-  background: #f8f0df;
-  border: 1px dashed #dfc99f;
-  border-radius: 13px;
-  padding: 13px;
-  margin-top: 10px;
-}
-
-.edit-panel label {
-  display: block;
-  font-size: 13px;
-  margin-top: 7px;
-  color: var(--green);
-  font-weight: 700;
-}
-
-.edit-panel input,
-.edit-panel textarea,
-.edit-panel select {
-  margin: 4px 0 8px;
-}
-
-/* 活動清單 */
-
-#activities > div {
-  gap: 12px !important;
-}
-
-#activities > div > div {
-  border-radius: 16px !important;
-  padding: 16px !important;
-  border: 1px solid var(--line) !important;
-  background: #fffaf0 !important;
-  box-shadow: 0 4px 12px #5d48200a;
-}
-
-#activities p {
-  margin: 5px 0;
-  line-height: 1.55;
-}
-
-hr {
-  border: 0;
-  border-top: 1px dashed #dfc99f;
-  margin: 20px 0;
-}
-
-#adminPanel {
-  padding-top: 2px;
-}
-
-#adminPanel h3 {
-  padding-left: 2px;
-}
-
-/* 電腦版 */
-
-@media (min-width: 900px) {
-  main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media(max-width:700px){
+  header{padding:42px 15px 38px}
+  header:before{left:8px;top:10px}
+  header:after{right:8px;bottom:8px}
+  header h1{padding:8px 14px;font-size:27px;letter-spacing:1px}
+  header p{font-size:13px;letter-spacing:1px}
+  main{
+    width:calc(100% - 22px);
+    margin:17px auto 30px;
+    grid-template-columns:1fr;
+    gap:14px;
   }
-
-  .card:nth-child(3) {
-    grid-column: 1 / -1;
+  .card,.card:nth-child(3){
+    grid-column:auto;
+    padding:19px 17px;
+    border-radius:19px;
   }
-
-  #adminPanel {
-    display: block;
-  }
+  .card h2{font-size:19px;margin-bottom:13px}
+  input,textarea,select,button{font-size:15px;padding:11px 12px}
+  main>.note{grid-column:auto;padding:10px 12px}
+  #result{padding:11px 12px}
 }
-
-/* 手機版 */
-
-@media (max-width: 700px) {
-  header {
-    padding: 42px 15px 38px;
-  }
-
-  header:before {
-    left: 8px;
-    top: 10px;
-  }
-
-  header:after {
-    right: 8px;
-    bottom: 8px;
-  }
-
-  header h1 {
-    padding: 8px 14px;
-    font-size: 27px;
-    letter-spacing: 1px;
-  }
-
-  header p {
-    font-size: 13px;
-    letter-spacing: 1px;
-  }
-
-  main {
-    width: calc(100% - 22px);
-    margin: 17px auto 30px;
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .card,
-  .card:nth-child(3) {
-    grid-column: auto;
-    padding: 19px 17px;
-    border-radius: 19px;
-  }
-
-  .card h2 {
-    font-size: 19px;
-    margin-bottom: 13px;
-  }
-
-  input,
-  textarea,
-  select,
-  button {
-    font-size: 15px;
-    padding: 11px 12px;
-  }
-
-  main > .note {
-    grid-column: auto;
-    padding: 10px 12px;
-  }
-
-  #result {
-    padding: 11px 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto !important;
-    transition: none !important;
-  }
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -466,617 +289,351 @@ hr {
 <main>
 
 <section class="card">
-  <h2>🎁 參加交換禮物</h2>
-
-  <input id="slug" placeholder="活動代碼">
-  <input id="legal" placeholder="真實姓名">
-  <input id="alias" placeholder="匿名名稱">
-  <textarea id="wish" placeholder="你的注音願望"></textarea>
-  <input id="hint" placeholder="給送禮者的小提示">
-
-  <select id="delivery">
-    <option value="郵寄">郵寄</option>
-    <option value="親手">親手交付</option>
-    <option value="都可">都可以</option>
-    <option value="其他">其他方式</option>
-  </select>
-
-  <input id="pickup" placeholder="郵寄取貨點（選填）">
-  <input id="other" placeholder="其他交付方式（選填）">
-
-  <button onclick="register()">🎁 送出報名</button>
-
-  <div id="registerResult" class="result" aria-live="polite"></div>
+<h2>🎁 參加交換禮物</h2>
+<input id="slug" placeholder="活動代碼">
+<input id="legal" placeholder="真實姓名">
+<input id="alias" placeholder="匿名名稱">
+<textarea id="wish" placeholder="你的注音願望"></textarea>
+<input id="hint" placeholder="給送禮者的小提示">
+<select id="delivery">
+  <option value="郵寄">郵寄</option>
+  <option value="親手">親手交付</option>
+  <option value="都可">都可以</option>
+  <option value="其他">其他方式</option>
+</select>
+<input id="pickup" placeholder="郵寄取貨點（選填）">
+<input id="other" placeholder="其他交付方式（選填）">
+<button onclick="register()">🎁 送出報名</button>
+<div id="registerResult" class="result" aria-live="polite"></div>
 </section>
 
 <section class="card">
-  <h2>🎅 查詢抽籤結果</h2>
-
-  <input id="activitySlug" placeholder="輸入活動代碼">
-  <input id="legalName" placeholder="輸入自己的真實姓名">
-
-  <button onclick="getResult()">🔎 查詢我的交換對象</button>
-
-  <div id="result" class="result" aria-live="polite"></div>
+<h2>🎅 查詢抽籤結果</h2>
+<input id="activitySlug" placeholder="輸入活動代碼">
+<input id="legalName" placeholder="輸入自己的真實姓名">
+<button onclick="getResult()">🔎 查詢我的交換對象</button>
+<div id="result" class="result" aria-live="polite"></div>
 </section>
 
 <section class="card">
-  <h2>🔐 主辦方管理</h2>
+<h2>🔐 主辦方管理</h2>
+<input id="email" type="email" placeholder="主辦方 Email">
+<input id="password" type="password" placeholder="密碼">
+<button onclick="login()">🗝️ 主辦方登入</button>
 
-  <input id="email" type="email" placeholder="主辦方 Email">
-  <input id="password" type="password" placeholder="密碼">
-
-  <button onclick="login()">🗝️ 主辦方登入</button>
-
-  <div id="adminPanel" class="hidden">
-
-    <hr>
-
-    <h3>🎄 建立新活動</h3>
-
-    <input id="activityName" placeholder="活動名稱">
-    <input id="budget" type="number" placeholder="交換禮物預算">
-
-    <button onclick="createActivity()">＋ 建立活動</button>
-
-    <h3>🎁 活動清單</h3>
-
-    <button class="secondary-action" onclick="listActivities()">重新整理活動</button>
-
-    <div id="activities" class="result"></div>
-
-  </div>
-
-  <div id="adminMessage" class="result" aria-live="polite"></div>
+<div id="adminPanel" class="hidden">
+<hr>
+<h3>🎄 建立新活動</h3>
+<input id="activityName" placeholder="活動名稱">
+<input id="budget" type="number" placeholder="交換禮物預算">
+<button onclick="createActivity()">＋ 建立活動</button>
+<h3>🎁 活動清單</h3>
+<button class="secondary-action" onclick="listActivities()">重新整理活動</button>
+<div id="activities" class="result"></div>
+</div>
+<div id="adminMessage" class="result" aria-live="polite"></div>
 </section>
 
-<p class="note">
-  ❄️ 本網站目前為測試版本，請勿輸入真實個人資料。 ❄️
-</p>
-
+<p class="note">❄️ 本網站目前為測試版本，請勿輸入真實個人資料。 ❄️</p>
 </main>
 
 <script>
 const SUPABASE_URL = "https://klrpdefmlhfsodkrxkac.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zpqusGY6GHaeyeFiK0wIPQ_HiP_9O5Y";
-
+const SUPABASE_KEY = "sb_publishable_zpqusGY6GHaeyeFiK0wIPQ_HiP9O5Y";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const FUNCTION_URL = SUPABASE_URL + "/functions/v1/";
 
-async function callFunction(name, data, token = "") {
-  const response = await fetch(FUNCTION_URL + name, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_KEY,
-      ...(token ? {"Authorization": "Bearer " + token} : {})
+async function callFunction(name, data, token=""){
+  const response = await fetch(FUNCTION_URL + name,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "apikey":SUPABASE_KEY,
+      ...(token ? {"Authorization":"Bearer "+token} : {})
     },
-    body: JSON.stringify(data)
+    body:JSON.stringify(data)
   });
-
   const raw = await response.text();
   let result;
-
-  try {
-    result = JSON.parse(raw);
-  } catch(e) {
-    result = {};
-  }
-
-  if (!response.ok) {
-    throw new Error(
-      `HTTP ${response.status}：${result.error || result.message || raw || "未知錯誤"}`
-    );
-  }
-
+  try{result = JSON.parse(raw);}catch(e){result = {};}
+  if(!response.ok)
+    throw new Error(`HTTP ${response.status}：${result.error || result.message || raw || "未知錯誤"}`);
   return result;
 }
 
-/* 參加交換禮物 */
-
-async function register() {
-  const box = document.getElementById("registerResult");
-  box.textContent = "正在送出...";
-
-  try {
-    await callFunction("save-entry", {
-      activity_slug: document.getElementById("slug").value.trim(),
-      legal_name: document.getElementById("legal").value.trim(),
-      alias: document.getElementById("alias").value.trim(),
-      wish: document.getElementById("wish").value.trim(),
-      hint: document.getElementById("hint").value.trim(),
-      delivery: document.getElementById("delivery").value,
-      pickup: document.getElementById("pickup").value.trim(),
-      other_delivery: document.getElementById("other").value.trim()
+async function register(){
+  const box=document.getElementById("registerResult");
+  box.textContent="正在送出...";
+  try{
+    await callFunction("save-entry",{
+      activity_slug:document.getElementById("slug").value.trim(),
+      legal_name:document.getElementById("legal").value.trim(),
+      alias:document.getElementById("alias").value.trim(),
+      wish:document.getElementById("wish").value.trim(),
+      hint:document.getElementById("hint").value.trim(),
+      delivery:document.getElementById("delivery").value,
+      pickup:document.getElementById("pickup").value.trim(),
+      other_delivery:document.getElementById("other").value.trim()
     });
-
-    box.textContent = "🎉 報名成功！祝你收到一份喜歡的禮物。";
-
-  } catch(e) {
-    box.textContent = "報名失敗：" + e.message;
+    box.textContent="🎉 報名成功！祝你收到一份喜歡的禮物。";
+  }catch(e){
+    box.textContent="報名失敗："+e.message;
   }
 }
 
-/* 查詢抽籤結果 */
-
-async function getResult() {
-  const box = document.getElementById("result");
-  box.textContent = "查詢中...";
-
-  try {
-    const data = await callFunction("public-activity", {
-      activity_slug: document.getElementById("activitySlug").value.trim(),
-      legal_name: document.getElementById("legalName").value.trim()
+async function getResult(){
+  const box=document.getElementById("result");
+  box.textContent="查詢中...";
+  try{
+    const data=await callFunction("public-activity",{
+      activity_slug:document.getElementById("activitySlug").value.trim(),
+      legal_name:document.getElementById("legalName").value.trim()
     });
-
-    const r = data.result;
-
-    const escapeHTML = value =>
-      String(value ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[c]);
-
-    box.innerHTML = `
+    const r=data.result;
+    const escapeHTML=value=>String(value??"").replace(/[&<>"']/g,c=>({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    })[c]);
+    box.innerHTML=`
       <h3>🎉 查詢成功！</h3>
       <p><strong>你的交換對象：</strong>${escapeHTML(r.alias)}</p>
       <p><strong>希望收到的禮物：</strong>${escapeHTML(r.wish)}</p>
-      <p><strong>提示：</strong>${escapeHTML(r.hint || "沒有提供")}</p>
+      <p><strong>提示：</strong>${escapeHTML(r.hint||"沒有提供")}</p>
       <p><strong>交付方式：</strong>${escapeHTML(r.delivery)}</p>
-      <p><strong>交付地點：</strong>${escapeHTML(r.pickup || "沒有提供")}</p>
-      ${r.other_delivery
-        ? `<p><strong>其他交付方式：</strong>${escapeHTML(r.other_delivery)}</p>`
-        : ""}
+      <p><strong>交付地點：</strong>${escapeHTML(r.pickup||"沒有提供")}</p>
+      ${r.other_delivery?`<p><strong>其他交付方式：</strong>${escapeHTML(r.other_delivery)}</p>`:""}
     `;
-
-  } catch(error) {
-    box.textContent = error.message || "查詢失敗，請稍後再試";
+  }catch(error){
+    box.textContent=error.message||"查詢失敗，請稍後再試";
   }
 }
 
-/* 主辦方登入 */
-
-async function login() {
-  const box = document.getElementById("adminMessage");
-
-  try {
-    const {data, error} = await db.auth.signInWithPassword({
-      email: document.getElementById("email").value,
-      password: document.getElementById("password").value
+async function login(){
+  const box=document.getElementById("adminMessage");
+  try{
+    const {data,error}=await db.auth.signInWithPassword({
+      email:document.getElementById("email").value,
+      password:document.getElementById("password").value
     });
-
-    if(error) throw error;
-
+    if(error)throw error;
     document.getElementById("adminPanel").classList.remove("hidden");
-    box.textContent = "登入成功！";
-
-  } catch(e) {
-    box.textContent = "登入失敗：" + e.message;
+    box.textContent="登入成功！";
+  }catch(e){
+    box.textContent="登入失敗："+e.message;
   }
 }
 
-/* 主辦方 API */
-
-async function adminCall(action, extra = {}) {
-  const {data} = await db.auth.getSession();
-  const token = data.session?.access_token;
-
-  if(!token) throw new Error("請先登入");
-
-  return await callFunction("admin-api", {action, ...extra}, token);
+async function adminCall(action,extra={}){
+  const {data}=await db.auth.getSession();
+  const token=data.session?.access_token;
+  if(!token)throw new Error("請先登入");
+  return await callFunction("admin-api",{action,...extra},token);
 }
 
-/* 建立活動 */
-
-async function createActivity() {
-  try {
-    const data = await adminCall("create", {
-      name: document.getElementById("activityName").value.trim(),
-      budget: Number(document.getElementById("budget").value),
-      is_test: true
+async function createActivity(){
+  try{
+    const data=await adminCall("create",{
+      name:document.getElementById("activityName").value.trim(),
+      budget:Number(document.getElementById("budget").value),
+      is_test:true
     });
-
-    alert("建立成功！活動代碼：" + data.activity.slug);
+    alert("建立成功！活動代碼："+data.activity.slug);
     listActivities();
-
-  } catch(e) {
+  }catch(e){
     alert(e.message);
   }
 }
 
-/* 活動資料 */
+const activityStatusMap={};
+const activityDataMap={};
 
-const activityStatusMap = {};
-const activityDataMap = {};
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
 
-/* 活動清單 */
-
-async function listActivities() {
-  const box = document.getElementById("activities");
-  box.textContent = "載入活動中...";
-
-  try {
-    const data = await adminCall("list");
-    const activities = data.activities || [];
-
-    if(activities.length === 0) {
-      box.textContent = "目前沒有活動";
+async function listActivities(){
+  const box=document.getElementById("activities");
+  box.textContent="載入活動中...";
+  try{
+    const data=await adminCall("list");
+    const activities=data.activities||[];
+    if(activities.length===0){
+      box.textContent="目前沒有活動";
       return;
     }
-
-    Object.keys(activityStatusMap).forEach(key => delete activityStatusMap[key]);
-    Object.keys(activityDataMap).forEach(key => delete activityDataMap[key]);
-
-    activities.forEach(a => {
-      activityStatusMap[a.id] = a.status;
-      activityDataMap[a.id] = a;
+    Object.keys(activityStatusMap).forEach(key=>delete activityStatusMap[key]);
+    Object.keys(activityDataMap).forEach(key=>delete activityDataMap[key]);
+    activities.forEach(a=>{
+      activityStatusMap[a.id]=a.status;
+      activityDataMap[a.id]=a;
     });
 
-    box.innerHTML = `
-      <div style="display:grid;gap:14px;">
-
-        ${activities.map(a => `
-          <div style="
-            background:#fffaf0;
-            border:1px solid #e5d8c5;
-            border-radius:14px;
-            padding:18px;
-            color:#294638;
-          ">
-
-            <h3 style="margin:0 0 12px;">
-              🎄 ${escapeHTML(a.name)}
-            </h3>
-
-            <p>💰 預算：$${escapeHTML(a.budget)}</p>
-            <p>👥 參加人數：${escapeHTML(a.participant_count)}</p>
-            <p>🎁 已完成：${escapeHTML(a.completed_count)}</p>
-
-            <p>
-              狀態：
-              ${
-                a.status === "collecting"
-                  ? "🟢 收集中"
-                  : a.status === "drawn"
-                    ? "🎉 已抽籤"
-                    : a.status === "closed"
-                      ? "🔒 已結束"
-                      : escapeHTML(a.status)
-              }
-            </p>
-
-            <p style="font-size:12px;word-break:break-all;">
-              活動代碼：${escapeHTML(a.slug)}
-            </p>
-
-            ${a.is_test ? '<span style="color:#a33;">測試活動</span>' : ''}
-
-            <button
-              class="admin-action"
-              onclick="viewParticipants('${escapeHTML(a.id)}')">
-              👥 查看／管理參加者
-            </button>
-
-            ${
-              a.is_test &&
-              a.status === "collecting" &&
-              Number(a.participant_count) >= 2
-                ? `
-                  <button
-                    onclick="drawActivity('${escapeHTML(a.id)}')"
-                    style="
-                      display:block;
-                      width:100%;
-                      margin-top:10px;
-                      padding:12px;
-                      border:0;
-                      border-radius:10px;
-                      background:#294638;
-                      color:white;
-                      font-size:16px;
-                    ">
-                    🎲 開始抽籤
-                  </button>
-                `
-                : ''
-            }
-
-            ${
-              a.status !== "collecting"
-                ? `
-                  <button
-                    class="danger-action"
-                    onclick="deleteActivity('${escapeHTML(a.id)}')">
-                    🗑️ 刪除此活動
-                  </button>
-                `
-                : '<p class="section-note">活動仍在收集中，暫時不能刪除。</p>'
-            }
-
-            <div
-              id="participants-${escapeHTML(a.id)}"
-              class="hidden"
-              style="
-                margin-top:14px;
-                border-top:1px solid #e5d8c5;
-                padding-top:12px;
-              ">
-            </div>
-
-          </div>
-        `).join("")}
-
+    box.innerHTML=`<div style="display:grid;gap:14px;">${activities.map(a=>`
+      <div style="background:#fffaf0;border:1px solid #e5d8c5;border-radius:14px;padding:18px;color:#294638;">
+        <h3 style="margin:0 0 12px;">🎄 ${escapeHTML(a.name)}</h3>
+        <p>💰 預算：$${escapeHTML(a.budget)}</p>
+        <p>👥 參加人數：${escapeHTML(a.participant_count)}</p>
+        <p>🎁 已完成：${escapeHTML(a.completed_count)}</p>
+        <p>狀態：${a.status==="collecting"?"🟢 收集中":a.status==="drawn"?"🎉 已抽籤":a.status==="closed"?"🔒 已結束":escapeHTML(a.status)}</p>
+        <p style="font-size:12px;word-break:break-all;">活動代碼：${escapeHTML(a.slug)}</p>
+        ${a.is_test?'<span style="color:#a33;">測試活動</span>':''}
+        <button class="admin-action" onclick="viewParticipants('${escapeHTML(a.id)}')">👥 查看／管理參加者</button>
+        ${a.is_test&&a.status==="collecting"&&Number(a.participant_count)>=2?`
+          <button onclick="drawActivity('${escapeHTML(a.id)}')" style="display:block;width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:#294638;color:white;font-size:16px;">🎲 開始抽籤</button>
+        `:''}
+        ${a.status!=="collecting"?`
+          <button class="danger-action" onclick="deleteActivity('${escapeHTML(a.id)}')">🗑️ 刪除此活動</button>
+        `:'<p class="section-note">活動仍在收集中，暫時不能刪除。</p>'}
+        <div id="participants-${escapeHTML(a.id)}" class="hidden" style="margin-top:14px;border-top:1px solid #e5d8c5;padding-top:12px;"></div>
       </div>
-    `;
-
-  } catch(e) {
-    box.textContent = e.message;
+    `).join("")}</div>`;
+  }catch(e){
+    box.textContent=e.message;
   }
 }
 
-/* 刪除活動 */
-
-async function deleteActivity(activityId) {
-  const activityName = activityDataMap[activityId]?.name || "這個活動";
-
-  if(!confirm(
-    `確定要刪除「${activityName}」嗎？\n\n此操作會一併刪除活動中的參加者及抽籤紀錄，且無法復原。`
-  )) return;
-
-  try {
-    await adminCall("delete_activity", {
-      activity_id: activityId
-    });
-
+async function deleteActivity(activityId){
+  const activityName=activityDataMap[activityId]?.name||"這個活動";
+  if(!confirm(`確定要刪除「${activityName}」嗎？\n\n此操作會一併刪除活動中的參加者及抽籤紀錄，且無法復原。`))return;
+  try{
+    await adminCall("delete_activity",{activity_id:activityId});
     alert("活動已刪除。");
     await listActivities();
-
-  } catch(e) {
-    alert("刪除失敗：" + e.message);
+  }catch(e){
+    alert("刪除失敗："+e.message);
   }
 }
 
-/* 查看參加者 */
-
-async function viewParticipants(activityId) {
-  const panel = document.getElementById("participants-" + activityId);
-
-  if(!panel) return;
-
-  if(!panel.classList.contains("hidden")) {
+async function viewParticipants(activityId){
+  const panel=document.getElementById("participants-"+activityId);
+  if(!panel)return;
+  if(!panel.classList.contains("hidden")){
     panel.classList.add("hidden");
     return;
   }
-
   panel.classList.remove("hidden");
-  panel.textContent = "正在載入參加者...";
-
-  try {
-    const data = await adminCall("participants", {
-      activity_id: activityId
-    });
-
-    const participants = data.participants || [];
-    const canEdit = activityStatusMap[activityId] === "collecting";
-
-    if(participants.length === 0) {
-      panel.textContent = "這個活動目前沒有參加者。";
+  panel.textContent="正在載入參加者...";
+  try{
+    const data=await adminCall("participants",{activity_id:activityId});
+    const participants=data.participants||[];
+    const canEdit=activityStatusMap[activityId]==="collecting";
+    if(participants.length===0){
+      panel.textContent="這個活動目前沒有參加者。";
       return;
     }
-
-    panel.innerHTML = `
+    panel.innerHTML=`
       <h3>參加者名單（${participants.length} 人）</h3>
-
-      ${
-        !canEdit
-          ? '<p class="section-note">活動已抽籤或結束，目前僅提供查看，避免修改已產生的抽籤資料。</p>'
-          : '<p class="section-note">活動收集中，可以修改或刪除參加者。</p>'
-      }
-
-      ${participants.map((p, index) => `
+      ${!canEdit?'<p class="section-note">活動已抽籤或結束，目前僅提供查看，避免修改已產生的抽籤資料。</p>':'<p class="section-note">活動收集中，可以修改或刪除參加者。</p>'}
+      ${participants.map((p,index)=>`
         <div class="participant-card">
-
-          <b>${index + 1}. ${escapeHTML(p.alias)}</b>
-
+          <b>${index+1}. ${escapeHTML(p.alias)}</b>
           <p>姓名：${escapeHTML(p.legal_name)}</p>
           <p>注音願望：${escapeHTML(p.wish)}</p>
           <p>提示：${escapeHTML(p.hint)}</p>
           <p>交付方式：${escapeHTML(p.delivery)}</p>
           <p>收件地點：${escapeHTML(p.pickup)}</p>
           <p>其他說明：${escapeHTML(p.other_delivery)}</p>
-          <p>報名狀態：${p.completed_at ? "已完成" : "未完成"}</p>
-
-          ${
-            canEdit
-              ? `
-                <button
-                  class="secondary-action"
-                  onclick="toggleParticipantEdit('${escapeHTML(p.id)}')">
-                  ✏️ 編輯資料
-                </button>
-
-                <button
-                  class="danger-action"
-                  onclick="deleteParticipant('${escapeHTML(activityId)}','${escapeHTML(p.id)}')">
-                  刪除此參加者
-                </button>
-
-                <div
-                  id="edit-${escapeHTML(p.id)}"
-                  class="edit-panel hidden">
-
-                  <label>真實姓名</label>
-                  <input
-                    id="legal-${escapeHTML(p.id)}"
-                    value="${escapeHTML(p.legal_name)}">
-
-                  <label>匿名名稱</label>
-                  <input
-                    id="alias-${escapeHTML(p.id)}"
-                    value="${escapeHTML(p.alias)}">
-
-                  <label>注音願望</label>
-                  <textarea id="wish-${escapeHTML(p.id)}">${escapeHTML(p.wish)}</textarea>
-
-                  <label>願望提示</label>
-                  <input
-                    id="hint-${escapeHTML(p.id)}"
-                    value="${escapeHTML(p.hint)}">
-
-                  <label>交付方式</label>
-
-                  <select id="delivery-${escapeHTML(p.id)}">
-                    <option value="郵寄" ${p.delivery === "郵寄" ? "selected" : ""}>郵寄</option>
-                    <option value="親手交付" ${p.delivery === "親手交付" ? "selected" : ""}>親手交付</option>
-                    <option value="都可以" ${p.delivery === "都可以" ? "selected" : ""}>都可以</option>
-                    <option value="其他方式" ${p.delivery === "其他方式" ? "selected" : ""}>其他方式</option>
-                  </select>
-
-                  <label>收件地點</label>
-                  <input
-                    id="pickup-${escapeHTML(p.id)}"
-                    value="${escapeHTML(p.pickup)}">
-
-                  <label>其他交付說明</label>
-                  <input
-                    id="other-${escapeHTML(p.id)}"
-                    value="${escapeHTML(p.other_delivery)}">
-
-                  <button onclick="saveParticipant('${escapeHTML(activityId)}','${escapeHTML(p.id)}')">
-                    儲存修改
-                  </button>
-
-                  <button
-                    class="secondary-action"
-                    onclick="toggleParticipantEdit('${escapeHTML(p.id)}')">
-                    取消
-                  </button>
-
-                </div>
-              `
-              : ''
-          }
-
+          <p>報名狀態：${p.completed_at?"已完成":"未完成"}</p>
+          ${canEdit?`
+            <button class="secondary-action" onclick="toggleParticipantEdit('${escapeHTML(p.id)}')">✏️ 編輯資料</button>
+            <button class="danger-action" onclick="deleteParticipant('${escapeHTML(activityId)}','${escapeHTML(p.id)}')">刪除此參加者</button>
+            <div id="edit-${escapeHTML(p.id)}" class="edit-panel hidden">
+              <label>真實姓名</label>
+              <input id="legal-${escapeHTML(p.id)}" value="${escapeHTML(p.legal_name)}">
+              <label>匿名名稱</label>
+              <input id="alias-${escapeHTML(p.id)}" value="${escapeHTML(p.alias)}">
+              <label>注音願望</label>
+              <textarea id="wish-${escapeHTML(p.id)}">${escapeHTML(p.wish)}</textarea>
+              <label>願望提示</label>
+              <input id="hint-${escapeHTML(p.id)}" value="${escapeHTML(p.hint)}">
+              <label>交付方式</label>
+              <select id="delivery-${escapeHTML(p.id)}">
+                <option value="郵寄" ${p.delivery==="郵寄"?"selected":""}>郵寄</option>
+                <option value="親手交付" ${p.delivery==="親手交付"?"selected":""}>親手交付</option>
+                <option value="都可以" ${p.delivery==="都可以"?"selected":""}>都可以</option>
+                <option value="其他方式" ${p.delivery==="其他方式"?"selected":""}>其他方式</option>
+              </select>
+              <label>收件地點</label>
+              <input id="pickup-${escapeHTML(p.id)}" value="${escapeHTML(p.pickup)}">
+              <label>其他交付說明</label>
+              <input id="other-${escapeHTML(p.id)}" value="${escapeHTML(p.other_delivery)}">
+              <button onclick="saveParticipant('${escapeHTML(activityId)}','${escapeHTML(p.id)}')">儲存修改</button>
+              <button class="secondary-action" onclick="toggleParticipantEdit('${escapeHTML(p.id)}')">取消</button>
+            </div>
+          `:""}
         </div>
       `).join("")}
     `;
-
-  } catch(e) {
-    panel.textContent = "載入失敗：" + e.message;
+  }catch(e){
+    panel.textContent="載入失敗："+e.message;
   }
 }
 
-/* 編輯參加者 */
-
-function toggleParticipantEdit(participantId) {
-  const panel = document.getElementById("edit-" + participantId);
-
-  if(panel) panel.classList.toggle("hidden");
+function toggleParticipantEdit(participantId){
+  const panel=document.getElementById("edit-"+participantId);
+  if(panel)panel.classList.toggle("hidden");
 }
 
-async function saveParticipant(activityId, participantId) {
-  const get = field =>
-    document.getElementById(field + "-" + participantId).value.trim();
-
-  const alias = get("alias");
-
-  if(!alias) {
+async function saveParticipant(activityId,participantId){
+  const get=field=>document.getElementById(field+"-"+participantId).value.trim();
+  const alias=get("alias");
+  if(!alias){
     alert("匿名名稱不能空白。");
     return;
   }
-
-  try {
-    await adminCall("edit_participant", {
-      activity_id: activityId,
-      participant_id: participantId,
-      legal_name: get("legal"),
+  try{
+    await adminCall("edit_participant",{
+      activity_id:activityId,
+      participant_id:participantId,
+      legal_name:get("legal"),
       alias,
-      wish: get("wish"),
-      hint: get("hint"),
-      delivery: get("delivery"),
-      pickup: get("pickup"),
-      other_delivery: get("other")
+      wish:get("wish"),
+      hint:get("hint"),
+      delivery:get("delivery"),
+      pickup:get("pickup"),
+      other_delivery:get("other")
     });
-
     alert("參加者資料已更新。");
-
-    const panel = document.getElementById("participants-" + activityId);
-
-    if(panel) panel.classList.add("hidden");
-
+    const panel=document.getElementById("participants-"+activityId);
+    if(panel)panel.classList.add("hidden");
     await viewParticipants(activityId);
-
-  } catch(e) {
-    alert("修改失敗：" + e.message);
+  }catch(e){
+    alert("修改失敗："+e.message);
   }
 }
 
-/* 刪除參加者 */
-
-async function deleteParticipant(activityId, participantId) {
-  if(!confirm("確定要刪除這位參加者嗎？此操作無法復原。")) return;
-
-  try {
-    await adminCall("delete_participant", {
-      activity_id: activityId,
-      participant_id: participantId
+async function deleteParticipant(activityId,participantId){
+  if(!confirm("確定要刪除這位參加者嗎？此操作無法復原。"))return;
+  try{
+    await adminCall("delete_participant",{
+      activity_id:activityId,
+      participant_id:participantId
     });
-
     alert("參加者已刪除。");
-
-    const panel = document.getElementById("participants-" + activityId);
-
-    if(panel) panel.classList.add("hidden");
-
+    const panel=document.getElementById("participants-"+activityId);
+    if(panel)panel.classList.add("hidden");
     await viewParticipants(activityId);
     await listActivities();
-
-  } catch(e) {
-    alert("刪除失敗：" + e.message);
+  }catch(e){
+    alert("刪除失敗："+e.message);
   }
 }
 
-/* 開始抽籤 */
-
-async function drawActivity(activityId) {
-  const activity = activityDataMap[activityId] || {};
-  const activityName = activity.name || "這個活動";
-  const activitySlug = activity.slug || "";
-
-  if(!confirm(
-    `確定要替「${activityName}」開始抽籤嗎？\n\n活動代碼：${activitySlug}\n\n抽籤完成後，結果將會鎖定，無法重新抽籤。`
-  )) return;
-
-  try {
-    const result = await adminCall("draw", {
-      activity_id: activityId
-    });
-
-    if(result.error) {
-      throw new Error(result.error);
-    }
-
+async function drawActivity(activityId){
+  const activity=activityDataMap[activityId]||{};
+  const activityName=activity.name||"這個活動";
+  const activitySlug=activity.slug||"";
+  if(!confirm(`確定要替「${activityName}」開始抽籤嗎？\n\n活動代碼：${activitySlug}\n\n抽籤完成後，結果將會鎖定，無法重新抽籤。`))return;
+  try{
+    const result=await adminCall("draw",{activity_id:activityId});
+    if(result.error)throw new Error(result.error);
     alert("🎉 抽籤成功！");
     await listActivities();
-
-  } catch(e) {
-    alert("抽籤失敗：" + e.message);
+  }catch(e){
+    alert("抽籤失敗："+e.message);
   }
 }
 </script>
-
 </body>
 </html>
