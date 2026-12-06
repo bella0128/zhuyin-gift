@@ -757,6 +757,63 @@ textarea {
   background-color: #fffdf7 !important;
 }
 
+/* ===== 聖誕繪本：紙張背景 ===== */
+
+body {
+  background-color: #fbf7ed !important;
+  background-image:
+    radial-gradient(
+      circle at 12% 15%,
+      rgba(213, 187, 139, .15) 0,
+      transparent 24%
+    ),
+    radial-gradient(
+      circle at 88% 35%,
+      rgba(119, 139, 104, .10) 0,
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 45% 90%,
+      rgba(190, 126, 105, .08) 0,
+      transparent 30%
+    ) !important;
+  background-attachment: fixed;
+}
+
+/* ===== 卡片：紙卡浮起效果 ===== */
+
+.card {
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px) rotate(-.3deg);
+  box-shadow:
+    4px 7px 0 rgba(112, 91, 59, .13),
+    inset 0 0 0 3px rgba(255,255,255,.45) !important;
+}
+
+/* ===== 輸入框：聚焦效果 ===== */
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: #718568 !important;
+  box-shadow: 0 0 0 3px rgba(113, 133, 104, .16) !important;
+}
+
+/* ===== 小裝飾：柔和分隔線 ===== */
+
+hr {
+  border: 0 !important;
+  border-top: 1px dashed #cbbd9f !important;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
 </style>
 </head>
 
