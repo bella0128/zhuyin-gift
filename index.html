@@ -846,6 +846,30 @@ hr {
 #activities > div > div > div {
   margin-top: 6px;
 }
+  /* 參與者卡片排版 */
+.participant-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 8px !important;
+}
+
+/* 參與者資料緊湊排列 */
+.participant-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 4px 0;
+}
+
+.participant-info p {
+  margin: 0 !important;
+  padding: 3px 0 !important;
+  line-height: 1.5 !important;
+}
 </style>
 </head>
 
@@ -1285,13 +1309,15 @@ async function viewParticipants(activityId) {
 
           <b>${index + 1}. ${escapeHTML(p.alias)}</b>
 
-          <p>姓名：${escapeHTML(p.legal_name)}</p>
-          <p>注音願望：${escapeHTML(p.wish)}</p>
-          <p>提示：${escapeHTML(p.hint)}</p>
-          <p>交付方式：${escapeHTML(p.delivery)}</p>
-          <p>收件地點：${escapeHTML(p.pickup)}</p>
-          <p>其他說明：${escapeHTML(p.other_delivery)}</p>
-          <p>報名狀態：${p.completed_at ? "已完成" : "未完成"}</p>
+<div class="participant-info">
+  <p>姓名：${escapeHTML(p.legal_name)}</p>
+  <p>注音願望：${escapeHTML(p.wish)}</p>
+  <p>提示：${escapeHTML(p.hint)}</p>
+  <p>交付方式：${escapeHTML(p.delivery)}</p>
+  <p>收件地點：${escapeHTML(p.pickup)}</p>
+  <p>其他說明：${escapeHTML(p.other_delivery)}</p>
+  <p>報名狀態：${p.completed_at ? "已完成" : "未完成"}</p>
+</div>
 
           ${
             canEdit
