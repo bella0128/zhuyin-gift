@@ -814,6 +814,93 @@ hr {
   margin-bottom: 20px;
 }
 
+/* ===== 聖誕繪本封面：頁首 ===== */
+
+header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: 48px 18px 38px !important;
+  margin: 12px auto 28px !important;
+  border: 2px solid #d9c7a5;
+  border-radius: 28px 22px 30px 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,255,255,.9), transparent 65%),
+    linear-gradient(145deg, #fffdf6, #f4ead7);
+  box-shadow:
+    4px 5px 0 rgba(120, 94, 57, .12),
+    inset 0 0 0 5px rgba(255,255,255,.45);
+}
+
+/* 頁首內側的手繪虛線框 */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(160, 130, 91, .45);
+  border-radius: 22px 17px 24px 18px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 標題 */
+header h1 {
+  position: relative;
+  z-index: 1;
+  margin: 10px 0 18px !important;
+  color: #38583d !important;
+  font-size: clamp(30px, 5vw, 48px) !important;
+  line-height: 1.35;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 0 #e9dfc9;
+  text-decoration: none !important;
+}
+
+/* 副標題 */
+header p {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto !important;
+  color: #866b4d !important;
+  font-size: clamp(14px, 2vw, 18px);
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+/* 頁首上方的裝飾 */
+header::after {
+  content: "✦  ❄  ✧  ❄  ✦";
+  display: block;
+  color: #bd9656;
+  font-size: 19px;
+  letter-spacing: 9px;
+  margin-top: 20px;
+  pointer-events: none;
+}
+
+/* 手機版調整 */
+@media (max-width: 600px) {
+  header {
+    padding: 38px 12px 28px !important;
+    margin: 8px 4px 22px !important;
+    border-radius: 22px 17px 24px 18px;
+  }
+
+  header h1 {
+    letter-spacing: 1px;
+  }
+
+  header p {
+    letter-spacing: 1px;
+  }
+
+  header::after {
+    font-size: 16px;
+    letter-spacing: 6px;
+  }
+}
+
 </style>
 </head>
 
